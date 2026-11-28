@@ -1,0 +1,406 @@
+\begin{table*}[p]
+\centering
+\caption{All cells: transductive 1-shot accuracy (\%) $\pm$ 95\% CI (1000 episodes), raw features, hyper-parameters calibrated on base classes.}
+\label{tab:full_t_raw1}
+\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{llccccccccc}
+\toprule
+Encoder & Dataset & Soft-km & PT-MAP & LP & BD-CSPN & LapShot & TIM-GD & DFI-P & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+DINOv2 ViT-S/14 & CIFAR-100 & 95.7{\tiny$\pm$0.4} & 96.3{\tiny$\pm$0.4} & 93.6{\tiny$\pm$0.4} & 93.5{\tiny$\pm$0.4} & 94.8{\tiny$\pm$0.4} & 95.7{\tiny$\pm$0.4} & 93.3{\tiny$\pm$0.4} & \textbf{96.5{\tiny$\pm$0.4}} & 95.7{\tiny$\pm$0.4} \\
+ & CUB & 98.2{\tiny$\pm$0.3} & 98.5{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.3} & 97.9{\tiny$\pm$0.3} & \textbf{98.6{\tiny$\pm$0.2}} & 97.3{\tiny$\pm$0.3} & 98.4{\tiny$\pm$0.3} & \textbf{98.6{\tiny$\pm$0.2}} \\
+ & DTD & 86.9{\tiny$\pm$0.8} & 87.4{\tiny$\pm$0.8} & 82.9{\tiny$\pm$0.7} & 83.1{\tiny$\pm$0.7} & 85.0{\tiny$\pm$0.7} & 86.2{\tiny$\pm$0.7} & 81.8{\tiny$\pm$0.7} & \textbf{87.9{\tiny$\pm$0.8}} & 86.2{\tiny$\pm$0.7} \\
+ & EuroSAT & 58.8{\tiny$\pm$0.7} & 59.8{\tiny$\pm$0.7} & 61.6{\tiny$\pm$0.6} & 60.8{\tiny$\pm$0.6} & 61.4{\tiny$\pm$0.6} & \textbf{64.7{\tiny$\pm$0.7}} & 61.6{\tiny$\pm$0.6} & 60.8{\tiny$\pm$0.8} & \textbf{64.7{\tiny$\pm$0.7}} \\
+ & Flowers & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.1} \\
+ & GTSRB & 68.5{\tiny$\pm$0.9} & 70.2{\tiny$\pm$0.9} & 69.1{\tiny$\pm$0.7} & 67.8{\tiny$\pm$0.7} & 69.5{\tiny$\pm$0.8} & \textbf{70.4{\tiny$\pm$0.9}} & 69.1{\tiny$\pm$0.7} & 70.3{\tiny$\pm$0.9} & \textbf{70.4{\tiny$\pm$0.9}} \\
+ & Omniglot & 91.5{\tiny$\pm$0.6} & \textbf{93.1{\tiny$\pm$0.6}} & 91.8{\tiny$\pm$0.5} & 89.6{\tiny$\pm$0.6} & 91.6{\tiny$\pm$0.5} & 92.9{\tiny$\pm$0.6} & 91.8{\tiny$\pm$0.5} & 92.8{\tiny$\pm$0.6} & 92.9{\tiny$\pm$0.6} \\
+ & Pets & 97.7{\tiny$\pm$0.3} & \textbf{97.9{\tiny$\pm$0.3}} & 96.9{\tiny$\pm$0.4} & 97.0{\tiny$\pm$0.3} & 97.4{\tiny$\pm$0.3} & \textbf{97.9{\tiny$\pm$0.3}} & 96.8{\tiny$\pm$0.4} & \textbf{97.9{\tiny$\pm$0.3}} & \textbf{97.9{\tiny$\pm$0.3}} \\
+ & RESISC45 & 83.3{\tiny$\pm$0.8} & \textbf{85.2{\tiny$\pm$0.8}} & 82.0{\tiny$\pm$0.7} & 81.1{\tiny$\pm$0.7} & 82.9{\tiny$\pm$0.7} & \textbf{85.2{\tiny$\pm$0.7}} & 82.1{\tiny$\pm$0.7} & \textbf{85.2{\tiny$\pm$0.8}} & \textbf{85.2{\tiny$\pm$0.7}} \\
+ & SVHN & 21.5{\tiny$\pm$0.3} & 21.5{\tiny$\pm$0.3} & 22.6{\tiny$\pm$0.3} & 22.8{\tiny$\pm$0.3} & 22.4{\tiny$\pm$0.3} & \textbf{23.5{\tiny$\pm$0.3}} & 22.8{\tiny$\pm$0.3} & 21.3{\tiny$\pm$0.3} & \textbf{23.5{\tiny$\pm$0.3}} \\
+\midrule
+CLIP ViT-B/16 & CIFAR-100 & 86.3{\tiny$\pm$0.8} & 87.5{\tiny$\pm$0.8} & 84.0{\tiny$\pm$0.7} & 83.2{\tiny$\pm$0.7} & 85.3{\tiny$\pm$0.7} & 86.3{\tiny$\pm$0.7} & 83.7{\tiny$\pm$0.7} & \textbf{87.6{\tiny$\pm$0.8}} & 86.3{\tiny$\pm$0.7} \\
+ & CUB & 96.4{\tiny$\pm$0.4} & \textbf{97.0{\tiny$\pm$0.4}} & 94.7{\tiny$\pm$0.4} & 95.0{\tiny$\pm$0.4} & 95.6{\tiny$\pm$0.4} & 96.7{\tiny$\pm$0.4} & 94.5{\tiny$\pm$0.5} & \textbf{97.0{\tiny$\pm$0.4}} & 96.7{\tiny$\pm$0.4} \\
+ & DTD & 76.5{\tiny$\pm$0.9} & 77.7{\tiny$\pm$1.0} & 73.4{\tiny$\pm$0.8} & 72.9{\tiny$\pm$0.8} & 75.3{\tiny$\pm$0.8} & 75.6{\tiny$\pm$0.9} & 72.8{\tiny$\pm$0.8} & \textbf{77.8{\tiny$\pm$1.0}} & 75.6{\tiny$\pm$0.9} \\
+ & EuroSAT & 52.4{\tiny$\pm$0.8} & 52.9{\tiny$\pm$0.8} & 56.6{\tiny$\pm$0.7} & 54.6{\tiny$\pm$0.6} & 55.6{\tiny$\pm$0.7} & \textbf{57.2{\tiny$\pm$0.8}} & 56.6{\tiny$\pm$0.7} & 52.6{\tiny$\pm$0.8} & \textbf{57.2{\tiny$\pm$0.8}} \\
+ & Flowers & 99.2{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.2}} & 98.5{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.9{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.2}} & 98.5{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.2}} & \textbf{99.4{\tiny$\pm$0.2}} \\
+ & GTSRB & 70.7{\tiny$\pm$0.8} & 72.8{\tiny$\pm$0.9} & 74.4{\tiny$\pm$0.7} & 71.5{\tiny$\pm$0.7} & 73.0{\tiny$\pm$0.8} & 74.8{\tiny$\pm$0.9} & \textbf{75.0{\tiny$\pm$0.7}} & 72.8{\tiny$\pm$0.9} & 74.8{\tiny$\pm$0.9} \\
+ & Omniglot & 94.7{\tiny$\pm$0.4} & \textbf{95.7{\tiny$\pm$0.5}} & 93.6{\tiny$\pm$0.4} & 92.7{\tiny$\pm$0.4} & 94.3{\tiny$\pm$0.4} & 95.6{\tiny$\pm$0.4} & 93.6{\tiny$\pm$0.4} & \textbf{95.7{\tiny$\pm$0.4}} & 95.6{\tiny$\pm$0.4} \\
+ & Pets & 92.5{\tiny$\pm$0.6} & 93.1{\tiny$\pm$0.6} & 88.6{\tiny$\pm$0.6} & 89.1{\tiny$\pm$0.6} & 90.8{\tiny$\pm$0.5} & \textbf{93.2{\tiny$\pm$0.5}} & 88.3{\tiny$\pm$0.6} & 93.1{\tiny$\pm$0.6} & \textbf{93.2{\tiny$\pm$0.5}} \\
+ & RESISC45 & 94.1{\tiny$\pm$0.5} & \textbf{95.5{\tiny$\pm$0.4}} & 92.3{\tiny$\pm$0.5} & 91.6{\tiny$\pm$0.5} & 93.1{\tiny$\pm$0.5} & 94.8{\tiny$\pm$0.4} & 92.3{\tiny$\pm$0.5} & 95.2{\tiny$\pm$0.4} & 94.8{\tiny$\pm$0.4} \\
+ & SVHN & 27.5{\tiny$\pm$0.5} & 27.6{\tiny$\pm$0.4} & 29.9{\tiny$\pm$0.4} & 29.2{\tiny$\pm$0.4} & 29.0{\tiny$\pm$0.4} & \textbf{30.2{\tiny$\pm$0.4}} & 30.0{\tiny$\pm$0.4} & 27.3{\tiny$\pm$0.5} & \textbf{30.2{\tiny$\pm$0.4}} \\
+\midrule
+DINO ViT-S/16 & CIFAR-100 & 91.1{\tiny$\pm$0.6} & 92.0{\tiny$\pm$0.6} & 87.2{\tiny$\pm$0.6} & 86.5{\tiny$\pm$0.6} & 89.7{\tiny$\pm$0.6} & 89.9{\tiny$\pm$0.6} & 87.2{\tiny$\pm$0.6} & \textbf{92.1{\tiny$\pm$0.6}} & 89.9{\tiny$\pm$0.6} \\
+ & CUB & 93.7{\tiny$\pm$0.5} & \textbf{94.9{\tiny$\pm$0.5}} & 91.8{\tiny$\pm$0.5} & 91.6{\tiny$\pm$0.5} & 93.0{\tiny$\pm$0.5} & 94.7{\tiny$\pm$0.5} & 91.8{\tiny$\pm$0.5} & \textbf{94.9{\tiny$\pm$0.5}} & 94.7{\tiny$\pm$0.5} \\
+ & DTD & 81.8{\tiny$\pm$0.8} & 82.8{\tiny$\pm$0.8} & 76.8{\tiny$\pm$0.7} & 75.8{\tiny$\pm$0.7} & 79.2{\tiny$\pm$0.7} & 79.8{\tiny$\pm$0.8} & 76.5{\tiny$\pm$0.7} & \textbf{83.2{\tiny$\pm$0.8}} & 79.8{\tiny$\pm$0.8} \\
+ & EuroSAT & 84.1{\tiny$\pm$0.7} & \textbf{88.3{\tiny$\pm$0.6}} & 79.7{\tiny$\pm$0.5} & 79.3{\tiny$\pm$0.5} & 82.9{\tiny$\pm$0.6} & 86.6{\tiny$\pm$0.6} & 80.6{\tiny$\pm$0.5} & 88.0{\tiny$\pm$0.6} & 86.6{\tiny$\pm$0.6} \\
+ & Flowers & 98.2{\tiny$\pm$0.3} & \textbf{98.8{\tiny$\pm$0.2}} & 97.3{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 97.9{\tiny$\pm$0.3} & 98.3{\tiny$\pm$0.3} & 97.2{\tiny$\pm$0.3} & 98.7{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.3} \\
+ & GTSRB & 70.3{\tiny$\pm$0.9} & 71.7{\tiny$\pm$0.9} & 72.8{\tiny$\pm$0.7} & 70.5{\tiny$\pm$0.7} & 72.4{\tiny$\pm$0.8} & \textbf{73.6{\tiny$\pm$0.9}} & 72.8{\tiny$\pm$0.7} & 71.6{\tiny$\pm$0.9} & \textbf{73.6{\tiny$\pm$0.9}} \\
+ & Omniglot & 92.4{\tiny$\pm$0.6} & 93.8{\tiny$\pm$0.6} & 92.1{\tiny$\pm$0.5} & 90.3{\tiny$\pm$0.5} & 92.0{\tiny$\pm$0.5} & \textbf{94.0{\tiny$\pm$0.5}} & 92.2{\tiny$\pm$0.5} & 93.6{\tiny$\pm$0.6} & \textbf{94.0{\tiny$\pm$0.5}} \\
+ & Pets & 97.1{\tiny$\pm$0.4} & 97.5{\tiny$\pm$0.4} & 96.1{\tiny$\pm$0.4} & 96.1{\tiny$\pm$0.4} & 96.6{\tiny$\pm$0.4} & \textbf{97.6{\tiny$\pm$0.3}} & 95.9{\tiny$\pm$0.4} & 97.5{\tiny$\pm$0.4} & \textbf{97.6{\tiny$\pm$0.3}} \\
+ & RESISC45 & 87.1{\tiny$\pm$0.7} & 88.5{\tiny$\pm$0.7} & 84.4{\tiny$\pm$0.6} & 83.2{\tiny$\pm$0.6} & 85.9{\tiny$\pm$0.6} & 87.3{\tiny$\pm$0.7} & 84.7{\tiny$\pm$0.6} & \textbf{88.7{\tiny$\pm$0.7}} & 87.3{\tiny$\pm$0.7} \\
+ & SVHN & 21.9{\tiny$\pm$0.3} & 22.2{\tiny$\pm$0.3} & 23.6{\tiny$\pm$0.3} & 24.0{\tiny$\pm$0.3} & 23.6{\tiny$\pm$0.3} & \textbf{25.3{\tiny$\pm$0.4}} & 23.8{\tiny$\pm$0.3} & 22.1{\tiny$\pm$0.3} & \textbf{25.3{\tiny$\pm$0.4}} \\
+\midrule
+ViT-S/16 (IN-21k) & CIFAR-100 & 93.3{\tiny$\pm$0.5} & 94.4{\tiny$\pm$0.5} & 90.8{\tiny$\pm$0.5} & 90.8{\tiny$\pm$0.5} & 92.3{\tiny$\pm$0.5} & 93.7{\tiny$\pm$0.5} & 90.5{\tiny$\pm$0.5} & \textbf{94.6{\tiny$\pm$0.5}} & 93.7{\tiny$\pm$0.5} \\
+ & CUB & 98.3{\tiny$\pm$0.3} & 98.7{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.3} & 97.8{\tiny$\pm$0.3} & 98.1{\tiny$\pm$0.3} & 98.6{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.3} & \textbf{98.8{\tiny$\pm$0.2}} & 98.6{\tiny$\pm$0.2} \\
+ & DTD & 77.9{\tiny$\pm$0.9} & \textbf{79.3{\tiny$\pm$0.9}} & 74.2{\tiny$\pm$0.8} & 73.8{\tiny$\pm$0.8} & 76.6{\tiny$\pm$0.8} & 76.9{\tiny$\pm$0.9} & 74.2{\tiny$\pm$0.8} & 79.2{\tiny$\pm$0.9} & 76.9{\tiny$\pm$0.9} \\
+ & EuroSAT & 58.1{\tiny$\pm$0.8} & 60.4{\tiny$\pm$0.8} & 60.9{\tiny$\pm$0.6} & 58.8{\tiny$\pm$0.6} & 61.7{\tiny$\pm$0.7} & \textbf{64.9{\tiny$\pm$0.8}} & 61.5{\tiny$\pm$0.6} & 60.9{\tiny$\pm$0.8} & \textbf{64.9{\tiny$\pm$0.8}} \\
+ & Flowers & \textbf{99.9{\tiny$\pm$0.1}} & \textbf{99.9{\tiny$\pm$0.1}} & 99.8{\tiny$\pm$0.1} & 99.8{\tiny$\pm$0.1} & \textbf{99.9{\tiny$\pm$0.1}} & \textbf{99.9{\tiny$\pm$0.0}} & 99.8{\tiny$\pm$0.1} & \textbf{99.9{\tiny$\pm$0.1}} & \textbf{99.9{\tiny$\pm$0.0}} \\
+ & GTSRB & 61.0{\tiny$\pm$0.9} & 61.8{\tiny$\pm$0.9} & 62.5{\tiny$\pm$0.8} & 60.9{\tiny$\pm$0.7} & 62.5{\tiny$\pm$0.8} & \textbf{63.1{\tiny$\pm$0.9}} & 62.5{\tiny$\pm$0.8} & 61.7{\tiny$\pm$1.0} & \textbf{63.1{\tiny$\pm$0.9}} \\
+ & Omniglot & 86.5{\tiny$\pm$0.7} & 88.2{\tiny$\pm$0.7} & 88.7{\tiny$\pm$0.6} & 85.6{\tiny$\pm$0.6} & 87.5{\tiny$\pm$0.7} & \textbf{89.7{\tiny$\pm$0.7}} & 88.7{\tiny$\pm$0.6} & 87.9{\tiny$\pm$0.8} & \textbf{89.7{\tiny$\pm$0.7}} \\
+ & Pets & 97.3{\tiny$\pm$0.4} & 97.3{\tiny$\pm$0.4} & 95.8{\tiny$\pm$0.4} & 96.1{\tiny$\pm$0.4} & 96.7{\tiny$\pm$0.4} & \textbf{97.5{\tiny$\pm$0.3}} & 95.8{\tiny$\pm$0.4} & \textbf{97.5{\tiny$\pm$0.4}} & \textbf{97.5{\tiny$\pm$0.3}} \\
+ & RESISC45 & 82.5{\tiny$\pm$0.7} & \textbf{84.8{\tiny$\pm$0.8}} & 80.8{\tiny$\pm$0.7} & 79.7{\tiny$\pm$0.7} & 82.0{\tiny$\pm$0.7} & 84.0{\tiny$\pm$0.7} & 80.8{\tiny$\pm$0.7} & \textbf{84.8{\tiny$\pm$0.8}} & 84.0{\tiny$\pm$0.7} \\
+ & SVHN & 21.3{\tiny$\pm$0.3} & 21.3{\tiny$\pm$0.3} & 22.2{\tiny$\pm$0.3} & 22.3{\tiny$\pm$0.3} & 22.1{\tiny$\pm$0.3} & \textbf{22.9{\tiny$\pm$0.3}} & 22.3{\tiny$\pm$0.3} & 21.4{\tiny$\pm$0.3} & \textbf{22.9{\tiny$\pm$0.3}} \\
+\midrule
+ResNet-50 (IN-1k) & CIFAR-100 & 81.6{\tiny$\pm$0.8} & 82.7{\tiny$\pm$0.8} & 78.8{\tiny$\pm$0.7} & 77.7{\tiny$\pm$0.7} & 80.4{\tiny$\pm$0.7} & 80.8{\tiny$\pm$0.8} & 78.7{\tiny$\pm$0.7} & \textbf{82.9{\tiny$\pm$0.8}} & 80.8{\tiny$\pm$0.8} \\
+ & CUB & 89.5{\tiny$\pm$0.7} & 90.5{\tiny$\pm$0.7} & 85.8{\tiny$\pm$0.7} & 86.2{\tiny$\pm$0.7} & 87.8{\tiny$\pm$0.7} & 89.2{\tiny$\pm$0.7} & 85.5{\tiny$\pm$0.7} & \textbf{90.7{\tiny$\pm$0.7}} & 89.2{\tiny$\pm$0.7} \\
+ & DTD & 73.2{\tiny$\pm$0.9} & 73.7{\tiny$\pm$0.9} & 71.3{\tiny$\pm$0.8} & 69.2{\tiny$\pm$0.8} & 71.9{\tiny$\pm$0.8} & 71.3{\tiny$\pm$0.8} & 70.9{\tiny$\pm$0.8} & \textbf{74.4{\tiny$\pm$0.9}} & 71.3{\tiny$\pm$0.8} \\
+ & EuroSAT & 58.6{\tiny$\pm$0.8} & 61.7{\tiny$\pm$0.8} & 61.7{\tiny$\pm$0.6} & 59.1{\tiny$\pm$0.6} & 62.5{\tiny$\pm$0.7} & \textbf{64.7{\tiny$\pm$0.7}} & 62.1{\tiny$\pm$0.6} & 61.8{\tiny$\pm$0.8} & \textbf{64.7{\tiny$\pm$0.7}} \\
+ & Flowers & 92.8{\tiny$\pm$0.6} & 93.7{\tiny$\pm$0.6} & 90.7{\tiny$\pm$0.5} & 89.4{\tiny$\pm$0.6} & 91.4{\tiny$\pm$0.6} & 92.4{\tiny$\pm$0.6} & 90.7{\tiny$\pm$0.5} & \textbf{93.8{\tiny$\pm$0.6}} & 92.4{\tiny$\pm$0.6} \\
+ & GTSRB & 71.2{\tiny$\pm$0.9} & 72.9{\tiny$\pm$0.9} & \textbf{73.5{\tiny$\pm$0.7}} & 70.7{\tiny$\pm$0.7} & 72.5{\tiny$\pm$0.8} & 72.4{\tiny$\pm$0.8} & \textbf{73.5{\tiny$\pm$0.7}} & 72.9{\tiny$\pm$0.9} & 72.4{\tiny$\pm$0.8} \\
+ & Omniglot & 86.6{\tiny$\pm$0.7} & 88.4{\tiny$\pm$0.7} & 86.8{\tiny$\pm$0.6} & 84.7{\tiny$\pm$0.6} & 86.8{\tiny$\pm$0.6} & \textbf{88.5{\tiny$\pm$0.7}} & 86.9{\tiny$\pm$0.6} & 88.3{\tiny$\pm$0.7} & \textbf{88.5{\tiny$\pm$0.7}} \\
+ & Pets & 94.0{\tiny$\pm$0.6} & 94.3{\tiny$\pm$0.6} & 93.4{\tiny$\pm$0.5} & 93.6{\tiny$\pm$0.5} & 94.0{\tiny$\pm$0.5} & \textbf{94.4{\tiny$\pm$0.5}} & 93.1{\tiny$\pm$0.6} & \textbf{94.4{\tiny$\pm$0.6}} & \textbf{94.4{\tiny$\pm$0.5}} \\
+ & RESISC45 & 74.1{\tiny$\pm$0.9} & 75.7{\tiny$\pm$0.9} & 73.6{\tiny$\pm$0.7} & 72.1{\tiny$\pm$0.7} & 74.1{\tiny$\pm$0.8} & 75.6{\tiny$\pm$0.8} & 73.7{\tiny$\pm$0.7} & \textbf{75.8{\tiny$\pm$0.9}} & 75.6{\tiny$\pm$0.8} \\
+ & SVHN & 23.5{\tiny$\pm$0.4} & 23.8{\tiny$\pm$0.4} & 25.4{\tiny$\pm$0.3} & 25.5{\tiny$\pm$0.4} & 25.1{\tiny$\pm$0.4} & \textbf{26.4{\tiny$\pm$0.4}} & 25.4{\tiny$\pm$0.3} & 23.9{\tiny$\pm$0.4} & \textbf{26.4{\tiny$\pm$0.4}} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\begin{table*}[p]
+\centering
+\caption{All cells: transductive 5-shot accuracy (\%) $\pm$ 95\% CI (1000 episodes), raw features, hyper-parameters calibrated on base classes.}
+\label{tab:full_t_raw5}
+\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{llccccccccc}
+\toprule
+Encoder & Dataset & Soft-km & PT-MAP & LP & BD-CSPN & LapShot & TIM-GD & DFI-P & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+DINOv2 ViT-S/14 & CIFAR-100 & 96.8{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.2} & 96.2{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.2} & 95.9{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.2} & \textbf{97.6{\tiny$\pm$0.2}} \\
+ & CUB & 98.7{\tiny$\pm$0.2} & 98.9{\tiny$\pm$0.2} & 98.6{\tiny$\pm$0.2} & 98.7{\tiny$\pm$0.2} & 98.7{\tiny$\pm$0.2} & \textbf{99.1{\tiny$\pm$0.1}} & 98.6{\tiny$\pm$0.2} & \textbf{99.1{\tiny$\pm$0.1}} & \textbf{99.1{\tiny$\pm$0.1}} \\
+ & DTD & 91.3{\tiny$\pm$0.4} & 91.9{\tiny$\pm$0.4} & 90.4{\tiny$\pm$0.4} & 91.2{\tiny$\pm$0.4} & 91.6{\tiny$\pm$0.4} & 93.2{\tiny$\pm$0.4} & 89.8{\tiny$\pm$0.4} & 93.1{\tiny$\pm$0.4} & \textbf{93.3{\tiny$\pm$0.4}} \\
+ & EuroSAT & 71.0{\tiny$\pm$0.4} & 72.1{\tiny$\pm$0.4} & 77.6{\tiny$\pm$0.3} & 74.0{\tiny$\pm$0.4} & 72.9{\tiny$\pm$0.4} & 82.3{\tiny$\pm$0.4} & 77.7{\tiny$\pm$0.3} & 76.8{\tiny$\pm$0.4} & \textbf{82.5{\tiny$\pm$0.4}} \\
+ & Flowers & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 80.7{\tiny$\pm$0.6} & 83.0{\tiny$\pm$0.7} & 85.8{\tiny$\pm$0.5} & 82.6{\tiny$\pm$0.5} & 83.3{\tiny$\pm$0.6} & 88.4{\tiny$\pm$0.6} & 85.8{\tiny$\pm$0.5} & 87.1{\tiny$\pm$0.6} & \textbf{88.6{\tiny$\pm$0.6}} \\
+ & Omniglot & 94.8{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.2} & 95.0{\tiny$\pm$0.3} & 95.7{\tiny$\pm$0.3} & 97.8{\tiny$\pm$0.2} & 96.4{\tiny$\pm$0.2} & 96.9{\tiny$\pm$0.2} & \textbf{98.0{\tiny$\pm$0.2}} \\
+ & Pets & 98.5{\tiny$\pm$0.2} & 98.7{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & \textbf{98.9{\tiny$\pm$0.2}} & 98.3{\tiny$\pm$0.2} & 98.7{\tiny$\pm$0.2} & \textbf{98.9{\tiny$\pm$0.2}} \\
+ & RESISC45 & 88.7{\tiny$\pm$0.4} & 90.7{\tiny$\pm$0.4} & 90.8{\tiny$\pm$0.4} & 89.3{\tiny$\pm$0.4} & 89.7{\tiny$\pm$0.4} & 93.0{\tiny$\pm$0.3} & 90.8{\tiny$\pm$0.4} & 91.5{\tiny$\pm$0.3} & \textbf{93.2{\tiny$\pm$0.3}} \\
+ & SVHN & 23.5{\tiny$\pm$0.3} & 24.1{\tiny$\pm$0.3} & 26.5{\tiny$\pm$0.3} & 25.8{\tiny$\pm$0.3} & 25.2{\tiny$\pm$0.3} & \textbf{28.2{\tiny$\pm$0.4}} & 26.4{\tiny$\pm$0.3} & 25.7{\tiny$\pm$0.3} & 27.9{\tiny$\pm$0.4} \\
+\midrule
+CLIP ViT-B/16 & CIFAR-100 & 91.4{\tiny$\pm$0.4} & 92.4{\tiny$\pm$0.4} & 91.0{\tiny$\pm$0.4} & 91.4{\tiny$\pm$0.4} & 91.8{\tiny$\pm$0.4} & 93.7{\tiny$\pm$0.4} & 90.5{\tiny$\pm$0.4} & 93.0{\tiny$\pm$0.4} & \textbf{94.0{\tiny$\pm$0.4}} \\
+ & CUB & 97.7{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & \textbf{98.4{\tiny$\pm$0.2}} & 97.2{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & \textbf{98.4{\tiny$\pm$0.2}} \\
+ & DTD & 85.8{\tiny$\pm$0.5} & 87.1{\tiny$\pm$0.5} & 85.2{\tiny$\pm$0.5} & 85.6{\tiny$\pm$0.5} & 86.0{\tiny$\pm$0.5} & 88.5{\tiny$\pm$0.5} & 84.9{\tiny$\pm$0.5} & 88.2{\tiny$\pm$0.5} & \textbf{89.2{\tiny$\pm$0.5}} \\
+ & EuroSAT & 66.7{\tiny$\pm$0.5} & 66.3{\tiny$\pm$0.5} & 74.2{\tiny$\pm$0.4} & 69.6{\tiny$\pm$0.4} & 69.1{\tiny$\pm$0.4} & 78.7{\tiny$\pm$0.5} & 73.5{\tiny$\pm$0.4} & 74.3{\tiny$\pm$0.4} & \textbf{78.9{\tiny$\pm$0.5}} \\
+ & Flowers & 99.4{\tiny$\pm$0.1} & 99.7{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & 99.4{\tiny$\pm$0.1} & 99.4{\tiny$\pm$0.1} & \textbf{99.8{\tiny$\pm$0.0}} & 99.2{\tiny$\pm$0.1} & 99.7{\tiny$\pm$0.1} & \textbf{99.8{\tiny$\pm$0.0}} \\
+ & GTSRB & 81.0{\tiny$\pm$0.6} & 83.5{\tiny$\pm$0.6} & 89.9{\tiny$\pm$0.4} & 83.0{\tiny$\pm$0.5} & 84.0{\tiny$\pm$0.5} & \textbf{92.1{\tiny$\pm$0.5}} & 89.9{\tiny$\pm$0.4} & 91.4{\tiny$\pm$0.4} & 92.0{\tiny$\pm$0.4} \\
+ & Omniglot & 96.2{\tiny$\pm$0.2} & 97.2{\tiny$\pm$0.2} & 97.1{\tiny$\pm$0.2} & 96.3{\tiny$\pm$0.2} & 96.7{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.1} & 97.1{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.1}} \\
+ & Pets & 96.0{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 94.2{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.2} & 93.9{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & \textbf{97.7{\tiny$\pm$0.2}} \\
+ & RESISC45 & 95.8{\tiny$\pm$0.2} & 97.0{\tiny$\pm$0.2} & 96.0{\tiny$\pm$0.2} & 95.8{\tiny$\pm$0.2} & 96.0{\tiny$\pm$0.2} & 97.5{\tiny$\pm$0.2} & 96.0{\tiny$\pm$0.2} & 97.0{\tiny$\pm$0.2} & \textbf{97.6{\tiny$\pm$0.2}} \\
+ & SVHN & 33.5{\tiny$\pm$0.4} & 32.9{\tiny$\pm$0.4} & \textbf{41.0{\tiny$\pm$0.4}} & 35.7{\tiny$\pm$0.4} & 35.5{\tiny$\pm$0.4} & 40.7{\tiny$\pm$0.4} & \textbf{41.0{\tiny$\pm$0.4}} & 40.0{\tiny$\pm$0.4} & 40.3{\tiny$\pm$0.4} \\
+\midrule
+DINO ViT-S/16 & CIFAR-100 & 93.9{\tiny$\pm$0.4} & 94.7{\tiny$\pm$0.4} & 93.0{\tiny$\pm$0.4} & 93.2{\tiny$\pm$0.4} & 93.9{\tiny$\pm$0.4} & 94.9{\tiny$\pm$0.3} & 92.8{\tiny$\pm$0.4} & 95.1{\tiny$\pm$0.3} & \textbf{95.3{\tiny$\pm$0.3}} \\
+ & CUB & 95.9{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & 95.6{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.3} & 96.1{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.2} & 95.6{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & \textbf{97.6{\tiny$\pm$0.2}} \\
+ & DTD & 88.0{\tiny$\pm$0.4} & 88.9{\tiny$\pm$0.4} & 87.2{\tiny$\pm$0.4} & 87.5{\tiny$\pm$0.4} & 88.2{\tiny$\pm$0.4} & 89.5{\tiny$\pm$0.4} & 86.9{\tiny$\pm$0.4} & 89.6{\tiny$\pm$0.4} & \textbf{89.8{\tiny$\pm$0.4}} \\
+ & EuroSAT & 90.4{\tiny$\pm$0.2} & 93.8{\tiny$\pm$0.2} & 90.2{\tiny$\pm$0.2} & 91.5{\tiny$\pm$0.2} & 90.6{\tiny$\pm$0.2} & 95.2{\tiny$\pm$0.2} & 90.7{\tiny$\pm$0.2} & 91.4{\tiny$\pm$0.3} & \textbf{95.3{\tiny$\pm$0.2}} \\
+ & Flowers & 98.8{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} & 98.9{\tiny$\pm$0.1} & 99.4{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} \\
+ & GTSRB & 81.0{\tiny$\pm$0.7} & 83.1{\tiny$\pm$0.7} & 88.5{\tiny$\pm$0.5} & 83.9{\tiny$\pm$0.6} & 84.6{\tiny$\pm$0.6} & 90.4{\tiny$\pm$0.6} & 88.5{\tiny$\pm$0.5} & 89.3{\tiny$\pm$0.6} & \textbf{90.5{\tiny$\pm$0.6}} \\
+ & Omniglot & 95.0{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.2} & 95.2{\tiny$\pm$0.3} & 95.7{\tiny$\pm$0.3} & 98.0{\tiny$\pm$0.2} & 96.4{\tiny$\pm$0.2} & 96.9{\tiny$\pm$0.2} & \textbf{98.1{\tiny$\pm$0.2}} \\
+ & Pets & 98.1{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 97.8{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & 98.0{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} & 97.7{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} \\
+ & RESISC45 & 92.0{\tiny$\pm$0.4} & 93.2{\tiny$\pm$0.3} & 92.1{\tiny$\pm$0.4} & 92.0{\tiny$\pm$0.3} & 92.4{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 92.2{\tiny$\pm$0.3} & 93.7{\tiny$\pm$0.3} & \textbf{94.9{\tiny$\pm$0.3}} \\
+ & SVHN & 24.9{\tiny$\pm$0.3} & 25.9{\tiny$\pm$0.3} & 29.7{\tiny$\pm$0.3} & 28.8{\tiny$\pm$0.4} & 28.0{\tiny$\pm$0.4} & \textbf{32.4{\tiny$\pm$0.4}} & 29.7{\tiny$\pm$0.3} & 29.1{\tiny$\pm$0.3} & 32.3{\tiny$\pm$0.4} \\
+\midrule
+ViT-S/16 (IN-21k) & CIFAR-100 & 95.0{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 94.7{\tiny$\pm$0.3} & 95.0{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.4} & 96.0{\tiny$\pm$0.3} & \textbf{96.6{\tiny$\pm$0.3}} \\
+ & CUB & 98.8{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & 98.6{\tiny$\pm$0.2} & 98.8{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.2} & \textbf{99.1{\tiny$\pm$0.1}} & 98.6{\tiny$\pm$0.2} & 99.0{\tiny$\pm$0.1} & \textbf{99.1{\tiny$\pm$0.1}} \\
+ & DTD & 86.2{\tiny$\pm$0.5} & 87.7{\tiny$\pm$0.5} & 86.4{\tiny$\pm$0.4} & 86.5{\tiny$\pm$0.4} & 86.9{\tiny$\pm$0.4} & 88.4{\tiny$\pm$0.5} & 86.0{\tiny$\pm$0.5} & 88.8{\tiny$\pm$0.5} & \textbf{88.9{\tiny$\pm$0.5}} \\
+ & EuroSAT & 74.6{\tiny$\pm$0.4} & 77.1{\tiny$\pm$0.5} & 77.7{\tiny$\pm$0.3} & 77.0{\tiny$\pm$0.4} & 78.2{\tiny$\pm$0.4} & 85.3{\tiny$\pm$0.4} & 77.5{\tiny$\pm$0.4} & 80.1{\tiny$\pm$0.4} & \textbf{86.0{\tiny$\pm$0.4}} \\
+ & Flowers & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 75.4{\tiny$\pm$0.7} & 77.4{\tiny$\pm$0.7} & 81.8{\tiny$\pm$0.6} & 77.6{\tiny$\pm$0.6} & 78.5{\tiny$\pm$0.6} & 84.5{\tiny$\pm$0.7} & 82.3{\tiny$\pm$0.6} & 82.7{\tiny$\pm$0.6} & \textbf{85.2{\tiny$\pm$0.7}} \\
+ & Omniglot & 91.4{\tiny$\pm$0.4} & 93.0{\tiny$\pm$0.4} & 95.0{\tiny$\pm$0.3} & 92.0{\tiny$\pm$0.4} & 92.7{\tiny$\pm$0.4} & \textbf{96.8{\tiny$\pm$0.3}} & 95.0{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & \textbf{96.8{\tiny$\pm$0.2}} \\
+ & Pets & 98.2{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.3} & 98.1{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & \textbf{98.6{\tiny$\pm$0.2}} & 97.6{\tiny$\pm$0.3} & 98.3{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} \\
+ & RESISC45 & 88.8{\tiny$\pm$0.4} & 90.5{\tiny$\pm$0.4} & 90.0{\tiny$\pm$0.4} & 88.9{\tiny$\pm$0.4} & 89.4{\tiny$\pm$0.4} & 92.6{\tiny$\pm$0.3} & 90.2{\tiny$\pm$0.3} & 91.3{\tiny$\pm$0.3} & \textbf{92.9{\tiny$\pm$0.3}} \\
+ & SVHN & 23.0{\tiny$\pm$0.3} & 23.4{\tiny$\pm$0.3} & 25.0{\tiny$\pm$0.3} & 24.6{\tiny$\pm$0.3} & 24.2{\tiny$\pm$0.3} & \textbf{26.5{\tiny$\pm$0.3}} & 25.0{\tiny$\pm$0.3} & 24.4{\tiny$\pm$0.3} & 25.9{\tiny$\pm$0.3} \\
+\midrule
+ResNet-50 (IN-1k) & CIFAR-100 & 87.4{\tiny$\pm$0.5} & 88.7{\tiny$\pm$0.5} & 87.4{\tiny$\pm$0.4} & 87.6{\tiny$\pm$0.4} & 88.1{\tiny$\pm$0.4} & 89.9{\tiny$\pm$0.5} & 87.0{\tiny$\pm$0.4} & 89.5{\tiny$\pm$0.5} & \textbf{90.1{\tiny$\pm$0.4}} \\
+ & CUB & 92.1{\tiny$\pm$0.4} & 93.1{\tiny$\pm$0.4} & 91.2{\tiny$\pm$0.5} & 92.2{\tiny$\pm$0.4} & 92.2{\tiny$\pm$0.4} & 94.0{\tiny$\pm$0.4} & 90.9{\tiny$\pm$0.5} & 93.3{\tiny$\pm$0.4} & \textbf{94.1{\tiny$\pm$0.4}} \\
+ & DTD & 82.8{\tiny$\pm$0.5} & 84.2{\tiny$\pm$0.5} & 83.3{\tiny$\pm$0.5} & 82.5{\tiny$\pm$0.5} & 83.4{\tiny$\pm$0.5} & 85.1{\tiny$\pm$0.5} & 82.9{\tiny$\pm$0.5} & 85.4{\tiny$\pm$0.5} & \textbf{85.6{\tiny$\pm$0.5}} \\
+ & EuroSAT & 75.5{\tiny$\pm$0.4} & 78.4{\tiny$\pm$0.5} & 78.0{\tiny$\pm$0.3} & 77.9{\tiny$\pm$0.4} & 78.9{\tiny$\pm$0.4} & 85.1{\tiny$\pm$0.4} & 78.6{\tiny$\pm$0.3} & 81.2{\tiny$\pm$0.4} & \textbf{85.7{\tiny$\pm$0.4}} \\
+ & Flowers & 95.1{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.3} & 94.9{\tiny$\pm$0.3} & 95.6{\tiny$\pm$0.3} & 97.3{\tiny$\pm$0.2} & 95.9{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.2} & \textbf{97.6{\tiny$\pm$0.2}} \\
+ & GTSRB & 81.4{\tiny$\pm$0.6} & 83.5{\tiny$\pm$0.7} & 88.1{\tiny$\pm$0.5} & 83.4{\tiny$\pm$0.6} & 84.1{\tiny$\pm$0.6} & 88.7{\tiny$\pm$0.6} & 87.9{\tiny$\pm$0.5} & 89.1{\tiny$\pm$0.5} & \textbf{89.4{\tiny$\pm$0.5}} \\
+ & Omniglot & 91.2{\tiny$\pm$0.4} & 93.1{\tiny$\pm$0.4} & 93.6{\tiny$\pm$0.3} & 91.7{\tiny$\pm$0.4} & 92.3{\tiny$\pm$0.4} & 95.8{\tiny$\pm$0.3} & 93.7{\tiny$\pm$0.3} & 94.4{\tiny$\pm$0.3} & \textbf{96.1{\tiny$\pm$0.2}} \\
+ & Pets & 96.3{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.4} & 96.5{\tiny$\pm$0.3} & 96.5{\tiny$\pm$0.3} & \textbf{97.2{\tiny$\pm$0.3}} & 94.9{\tiny$\pm$0.4} & 96.5{\tiny$\pm$0.3} & 96.9{\tiny$\pm$0.3} \\
+ & RESISC45 & 83.6{\tiny$\pm$0.5} & 85.4{\tiny$\pm$0.5} & 84.9{\tiny$\pm$0.4} & 84.3{\tiny$\pm$0.4} & 84.7{\tiny$\pm$0.4} & 88.4{\tiny$\pm$0.4} & 85.0{\tiny$\pm$0.4} & 86.8{\tiny$\pm$0.5} & \textbf{89.2{\tiny$\pm$0.4}} \\
+ & SVHN & 27.9{\tiny$\pm$0.4} & 29.4{\tiny$\pm$0.4} & 30.7{\tiny$\pm$0.4} & 31.2{\tiny$\pm$0.4} & 30.5{\tiny$\pm$0.4} & 32.6{\tiny$\pm$0.4} & 30.5{\tiny$\pm$0.4} & 29.2{\tiny$\pm$0.4} & \textbf{32.7{\tiny$\pm$0.4}} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\begin{table*}[p]
+\centering
+\caption{All cells: inductive 5-shot accuracy (\%) $\pm$ 95\% CI (1000 episodes), raw features, hyper-parameters calibrated on base classes.}
+\label{tab:full_i_raw5}
+\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{llcccccccccccc}
+\toprule
+Encoder & Dataset & NCC (cos) & NCC (Eucl.) & 1-NN & LR & DSN & IMP & $k$-NN & F$k$NN & FRNN & Parzen & \textbf{DFI-I} & \textbf{DFI-L} \\
+\midrule
+DINOv2 ViT-S/14 & CIFAR-100 & \textbf{95.6{\tiny$\pm$0.3}} & 95.1{\tiny$\pm$0.3} & 94.1{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.3} & 95.1{\tiny$\pm$0.3} & 94.1{\tiny$\pm$0.3} & 94.5{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.3} & \textbf{95.6{\tiny$\pm$0.3}} & 95.4{\tiny$\pm$0.3} \\
+ & CUB & 98.5{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & \textbf{98.6{\tiny$\pm$0.2}} & \textbf{98.6{\tiny$\pm$0.2}} & 98.5{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & \textbf{98.6{\tiny$\pm$0.2}} \\
+ & DTD & 89.3{\tiny$\pm$0.4} & 88.9{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.5} & \textbf{89.6{\tiny$\pm$0.4}} & 88.9{\tiny$\pm$0.4} & 87.5{\tiny$\pm$0.4} & 87.0{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.4} & 88.6{\tiny$\pm$0.4} & 88.6{\tiny$\pm$0.4} & \textbf{89.6{\tiny$\pm$0.4}} & \textbf{89.6{\tiny$\pm$0.4}} \\
+ & EuroSAT & 74.2{\tiny$\pm$0.4} & 74.1{\tiny$\pm$0.4} & 73.7{\tiny$\pm$0.4} & 81.1{\tiny$\pm$0.3} & 78.2{\tiny$\pm$0.3} & 74.4{\tiny$\pm$0.4} & 73.3{\tiny$\pm$0.4} & 73.4{\tiny$\pm$0.4} & 73.0{\tiny$\pm$0.4} & 75.5{\tiny$\pm$0.4} & 75.1{\tiny$\pm$0.4} & \textbf{81.3{\tiny$\pm$0.3}} \\
+ & Flowers & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 81.7{\tiny$\pm$0.5} & 82.2{\tiny$\pm$0.5} & 81.8{\tiny$\pm$0.5} & \textbf{86.4{\tiny$\pm$0.5}} & 85.1{\tiny$\pm$0.5} & 81.8{\tiny$\pm$0.5} & 78.4{\tiny$\pm$0.5} & 79.9{\tiny$\pm$0.5} & 81.2{\tiny$\pm$0.5} & 82.7{\tiny$\pm$0.5} & 82.8{\tiny$\pm$0.5} & \textbf{86.4{\tiny$\pm$0.5}} \\
+ & Omniglot & 94.0{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 93.9{\tiny$\pm$0.3} & \textbf{96.4{\tiny$\pm$0.2}} & 95.4{\tiny$\pm$0.2} & 94.0{\tiny$\pm$0.3} & 93.2{\tiny$\pm$0.3} & 93.4{\tiny$\pm$0.3} & 93.5{\tiny$\pm$0.3} & 94.3{\tiny$\pm$0.3} & 94.7{\tiny$\pm$0.3} & \textbf{96.4{\tiny$\pm$0.2}} \\
+ & Pets & 98.1{\tiny$\pm$0.2} & \textbf{98.2{\tiny$\pm$0.2}} & 97.3{\tiny$\pm$0.3} & \textbf{98.2{\tiny$\pm$0.2}} & 98.1{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.2} & 97.4{\tiny$\pm$0.3} & 97.3{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.3} & 98.1{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} \\
+ & RESISC45 & 87.9{\tiny$\pm$0.4} & 88.5{\tiny$\pm$0.4} & 86.9{\tiny$\pm$0.4} & \textbf{90.2{\tiny$\pm$0.3}} & 89.5{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 86.7{\tiny$\pm$0.4} & 86.2{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & 88.9{\tiny$\pm$0.4} & \textbf{90.2{\tiny$\pm$0.3}} \\
+ & SVHN & 27.5{\tiny$\pm$0.3} & 27.5{\tiny$\pm$0.3} & 26.3{\tiny$\pm$0.3} & 30.6{\tiny$\pm$0.4} & 28.1{\tiny$\pm$0.3} & 26.3{\tiny$\pm$0.3} & 26.3{\tiny$\pm$0.3} & 26.8{\tiny$\pm$0.3} & 27.4{\tiny$\pm$0.3} & 27.6{\tiny$\pm$0.3} & 27.7{\tiny$\pm$0.3} & \textbf{30.7{\tiny$\pm$0.4}} \\
+\midrule
+CLIP ViT-B/16 & CIFAR-100 & 89.8{\tiny$\pm$0.4} & 90.0{\tiny$\pm$0.4} & 87.4{\tiny$\pm$0.4} & \textbf{91.2{\tiny$\pm$0.4}} & 89.9{\tiny$\pm$0.4} & 87.5{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & 89.3{\tiny$\pm$0.4} & 89.4{\tiny$\pm$0.4} & 90.3{\tiny$\pm$0.4} & 91.1{\tiny$\pm$0.4} \\
+ & CUB & 97.1{\tiny$\pm$0.2} & 97.1{\tiny$\pm$0.2} & 95.5{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.2} & 96.9{\tiny$\pm$0.2} & 96.1{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.2} & \textbf{97.2{\tiny$\pm$0.2}} \\
+ & DTD & 83.5{\tiny$\pm$0.5} & 83.7{\tiny$\pm$0.5} & 80.9{\tiny$\pm$0.5} & \textbf{85.0{\tiny$\pm$0.4}} & 84.0{\tiny$\pm$0.4} & 81.1{\tiny$\pm$0.5} & 80.9{\tiny$\pm$0.5} & 81.3{\tiny$\pm$0.5} & 83.2{\tiny$\pm$0.5} & 83.3{\tiny$\pm$0.5} & 84.3{\tiny$\pm$0.4} & \textbf{85.0{\tiny$\pm$0.4}} \\
+ & EuroSAT & 70.0{\tiny$\pm$0.4} & 70.0{\tiny$\pm$0.4} & 70.4{\tiny$\pm$0.4} & \textbf{78.3{\tiny$\pm$0.4}} & 75.1{\tiny$\pm$0.4} & 70.4{\tiny$\pm$0.4} & 70.2{\tiny$\pm$0.4} & 70.4{\tiny$\pm$0.4} & 68.9{\tiny$\pm$0.4} & 71.6{\tiny$\pm$0.4} & 71.6{\tiny$\pm$0.4} & \textbf{78.3{\tiny$\pm$0.4}} \\
+ & Flowers & 99.0{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & \textbf{99.2{\tiny$\pm$0.1}} & 99.0{\tiny$\pm$0.1} & 98.6{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.5{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & \textbf{99.2{\tiny$\pm$0.1}} \\
+ & GTSRB & 83.7{\tiny$\pm$0.5} & 84.2{\tiny$\pm$0.5} & 87.4{\tiny$\pm$0.4} & \textbf{90.4{\tiny$\pm$0.3}} & 89.2{\tiny$\pm$0.4} & 87.4{\tiny$\pm$0.4} & 83.5{\tiny$\pm$0.4} & 85.1{\tiny$\pm$0.4} & 83.7{\tiny$\pm$0.5} & 87.4{\tiny$\pm$0.4} & 87.4{\tiny$\pm$0.4} & 90.3{\tiny$\pm$0.3} \\
+ & Omniglot & 95.2{\tiny$\pm$0.2} & 95.7{\tiny$\pm$0.2} & 95.0{\tiny$\pm$0.2} & \textbf{97.0{\tiny$\pm$0.2}} & 96.3{\tiny$\pm$0.2} & 95.0{\tiny$\pm$0.2} & 94.4{\tiny$\pm$0.3} & 94.5{\tiny$\pm$0.3} & 94.7{\tiny$\pm$0.3} & 95.3{\tiny$\pm$0.2} & 95.8{\tiny$\pm$0.2} & \textbf{97.0{\tiny$\pm$0.2}} \\
+ & Pets & 94.7{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 90.5{\tiny$\pm$0.4} & 95.6{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 91.2{\tiny$\pm$0.4} & 92.0{\tiny$\pm$0.4} & 92.7{\tiny$\pm$0.4} & 93.7{\tiny$\pm$0.3} & 93.9{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & \textbf{95.7{\tiny$\pm$0.3}} \\
+ & RESISC45 & 94.7{\tiny$\pm$0.2} & 94.9{\tiny$\pm$0.2} & 93.3{\tiny$\pm$0.3} & \textbf{95.4{\tiny$\pm$0.2}} & 95.0{\tiny$\pm$0.2} & 93.6{\tiny$\pm$0.3} & 93.4{\tiny$\pm$0.3} & 93.3{\tiny$\pm$0.3} & 94.1{\tiny$\pm$0.3} & 94.3{\tiny$\pm$0.3} & 95.0{\tiny$\pm$0.2} & \textbf{95.4{\tiny$\pm$0.2}} \\
+ & SVHN & 37.4{\tiny$\pm$0.4} & 38.0{\tiny$\pm$0.4} & 39.1{\tiny$\pm$0.4} & 44.3{\tiny$\pm$0.4} & 42.0{\tiny$\pm$0.4} & 39.4{\tiny$\pm$0.4} & 38.8{\tiny$\pm$0.4} & 38.9{\tiny$\pm$0.4} & 38.5{\tiny$\pm$0.4} & 40.1{\tiny$\pm$0.4} & 40.3{\tiny$\pm$0.4} & \textbf{44.4{\tiny$\pm$0.4}} \\
+\midrule
+DINO ViT-S/16 & CIFAR-100 & 91.3{\tiny$\pm$0.4} & 91.5{\tiny$\pm$0.4} & 89.0{\tiny$\pm$0.4} & \textbf{91.9{\tiny$\pm$0.4}} & 91.5{\tiny$\pm$0.4} & 89.3{\tiny$\pm$0.4} & 89.4{\tiny$\pm$0.4} & 89.5{\tiny$\pm$0.4} & 90.7{\tiny$\pm$0.4} & 90.9{\tiny$\pm$0.4} & 91.6{\tiny$\pm$0.4} & \textbf{91.9{\tiny$\pm$0.4}} \\
+ & CUB & 95.1{\tiny$\pm$0.3} & 95.3{\tiny$\pm$0.3} & 93.9{\tiny$\pm$0.3} & \textbf{95.8{\tiny$\pm$0.3}} & 95.4{\tiny$\pm$0.3} & 94.1{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 94.7{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.3} & \textbf{95.8{\tiny$\pm$0.3}} \\
+ & DTD & 85.2{\tiny$\pm$0.4} & 84.8{\tiny$\pm$0.5} & 82.2{\tiny$\pm$0.5} & \textbf{85.3{\tiny$\pm$0.4}} & 85.0{\tiny$\pm$0.4} & 82.4{\tiny$\pm$0.5} & 82.4{\tiny$\pm$0.5} & 82.6{\tiny$\pm$0.5} & 84.5{\tiny$\pm$0.4} & 84.5{\tiny$\pm$0.4} & \textbf{85.3{\tiny$\pm$0.4}} & \textbf{85.3{\tiny$\pm$0.4}} \\
+ & EuroSAT & 88.9{\tiny$\pm$0.2} & 89.2{\tiny$\pm$0.2} & 84.7{\tiny$\pm$0.3} & \textbf{90.4{\tiny$\pm$0.2}} & 89.3{\tiny$\pm$0.2} & 85.3{\tiny$\pm$0.3} & 85.6{\tiny$\pm$0.3} & 85.6{\tiny$\pm$0.3} & 87.5{\tiny$\pm$0.3} & 87.4{\tiny$\pm$0.3} & 89.2{\tiny$\pm$0.2} & \textbf{90.4{\tiny$\pm$0.2}} \\
+ & Flowers & 97.9{\tiny$\pm$0.1} & 98.2{\tiny$\pm$0.1} & 97.3{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.1}} & 98.4{\tiny$\pm$0.1} & 97.6{\tiny$\pm$0.2} & 97.0{\tiny$\pm$0.2} & 97.0{\tiny$\pm$0.2} & 97.4{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.1} & \textbf{98.5{\tiny$\pm$0.1}} \\
+ & GTSRB & 84.0{\tiny$\pm$0.5} & 84.2{\tiny$\pm$0.5} & 85.2{\tiny$\pm$0.5} & \textbf{89.4{\tiny$\pm$0.5}} & 87.7{\tiny$\pm$0.5} & 85.2{\tiny$\pm$0.5} & 81.3{\tiny$\pm$0.5} & 83.6{\tiny$\pm$0.5} & 84.2{\tiny$\pm$0.5} & 85.9{\tiny$\pm$0.5} & 86.0{\tiny$\pm$0.5} & \textbf{89.4{\tiny$\pm$0.4}} \\
+ & Omniglot & 94.0{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 93.5{\tiny$\pm$0.3} & \textbf{96.3{\tiny$\pm$0.2}} & 95.3{\tiny$\pm$0.2} & 93.8{\tiny$\pm$0.3} & 92.9{\tiny$\pm$0.3} & 93.0{\tiny$\pm$0.3} & 93.2{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 94.7{\tiny$\pm$0.3} & \textbf{96.3{\tiny$\pm$0.2}} \\
+ & Pets & 97.7{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 96.7{\tiny$\pm$0.3} & \textbf{97.8{\tiny$\pm$0.2}} & 97.6{\tiny$\pm$0.2} & 97.5{\tiny$\pm$0.2} & 96.8{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & 97.3{\tiny$\pm$0.3} & 97.7{\tiny$\pm$0.2} & \textbf{97.8{\tiny$\pm$0.2}} \\
+ & RESISC45 & 90.2{\tiny$\pm$0.4} & 90.3{\tiny$\pm$0.3} & 87.5{\tiny$\pm$0.4} & \textbf{91.3{\tiny$\pm$0.3}} & 90.7{\tiny$\pm$0.3} & 87.8{\tiny$\pm$0.4} & 87.7{\tiny$\pm$0.4} & 87.8{\tiny$\pm$0.4} & 89.6{\tiny$\pm$0.4} & 89.7{\tiny$\pm$0.4} & 90.5{\tiny$\pm$0.4} & \textbf{91.3{\tiny$\pm$0.3}} \\
+ & SVHN & 31.4{\tiny$\pm$0.4} & 31.1{\tiny$\pm$0.4} & 29.7{\tiny$\pm$0.3} & 35.5{\tiny$\pm$0.4} & 32.0{\tiny$\pm$0.3} & 29.7{\tiny$\pm$0.3} & 29.4{\tiny$\pm$0.3} & 29.5{\tiny$\pm$0.3} & 31.1{\tiny$\pm$0.3} & 31.3{\tiny$\pm$0.3} & 31.4{\tiny$\pm$0.3} & \textbf{35.7{\tiny$\pm$0.4}} \\
+\midrule
+ViT-S/16 (IN-21k) & CIFAR-100 & 93.6{\tiny$\pm$0.3} & 93.6{\tiny$\pm$0.3} & 91.8{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 93.5{\tiny$\pm$0.3} & 92.1{\tiny$\pm$0.3} & 92.4{\tiny$\pm$0.3} & 92.4{\tiny$\pm$0.3} & 93.1{\tiny$\pm$0.3} & 93.2{\tiny$\pm$0.3} & 93.9{\tiny$\pm$0.3} & \textbf{94.1{\tiny$\pm$0.3}} \\
+ & CUB & \textbf{98.5{\tiny$\pm$0.2}} & \textbf{98.5{\tiny$\pm$0.2}} & 98.0{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.2}} & 98.4{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.2}} & \textbf{98.5{\tiny$\pm$0.2}} \\
+ & DTD & 84.3{\tiny$\pm$0.5} & 84.0{\tiny$\pm$0.5} & 82.5{\tiny$\pm$0.5} & \textbf{84.8{\tiny$\pm$0.4}} & 84.5{\tiny$\pm$0.4} & 82.5{\tiny$\pm$0.5} & 82.4{\tiny$\pm$0.5} & 82.6{\tiny$\pm$0.5} & 84.2{\tiny$\pm$0.5} & 84.2{\tiny$\pm$0.5} & \textbf{84.8{\tiny$\pm$0.5}} & \textbf{84.8{\tiny$\pm$0.4}} \\
+ & EuroSAT & 76.2{\tiny$\pm$0.4} & 76.7{\tiny$\pm$0.4} & 72.0{\tiny$\pm$0.4} & \textbf{81.5{\tiny$\pm$0.3}} & 78.2{\tiny$\pm$0.3} & 72.5{\tiny$\pm$0.4} & 72.8{\tiny$\pm$0.4} & 72.9{\tiny$\pm$0.4} & 75.1{\tiny$\pm$0.4} & 75.3{\tiny$\pm$0.4} & 76.7{\tiny$\pm$0.4} & 81.3{\tiny$\pm$0.3} \\
+ & Flowers & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & 99.8{\tiny$\pm$0.0} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & 99.8{\tiny$\pm$0.0} & 99.8{\tiny$\pm$0.0} & 99.8{\tiny$\pm$0.0} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} \\
+ & GTSRB & 76.9{\tiny$\pm$0.5} & 77.7{\tiny$\pm$0.6} & 78.1{\tiny$\pm$0.5} & \textbf{82.8{\tiny$\pm$0.5}} & 81.2{\tiny$\pm$0.5} & 78.1{\tiny$\pm$0.5} & 74.1{\tiny$\pm$0.5} & 75.8{\tiny$\pm$0.5} & 76.8{\tiny$\pm$0.5} & 78.5{\tiny$\pm$0.5} & 79.4{\tiny$\pm$0.5} & \textbf{82.8{\tiny$\pm$0.5}} \\
+ & Omniglot & 91.3{\tiny$\pm$0.3} & 91.9{\tiny$\pm$0.3} & 92.6{\tiny$\pm$0.3} & \textbf{95.4{\tiny$\pm$0.2}} & 94.3{\tiny$\pm$0.3} & 92.6{\tiny$\pm$0.3} & 91.1{\tiny$\pm$0.3} & 91.4{\tiny$\pm$0.3} & 90.7{\tiny$\pm$0.4} & 92.7{\tiny$\pm$0.3} & 92.7{\tiny$\pm$0.3} & \textbf{95.4{\tiny$\pm$0.2}} \\
+ & Pets & \textbf{97.7{\tiny$\pm$0.2}} & 97.6{\tiny$\pm$0.2} & 96.5{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.2} & 97.1{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & 97.2{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} \\
+ & RESISC45 & 87.1{\tiny$\pm$0.4} & 87.8{\tiny$\pm$0.4} & 85.4{\tiny$\pm$0.4} & \textbf{89.3{\tiny$\pm$0.3}} & 88.7{\tiny$\pm$0.4} & 85.8{\tiny$\pm$0.4} & 85.1{\tiny$\pm$0.4} & 85.2{\tiny$\pm$0.4} & 86.1{\tiny$\pm$0.4} & 86.6{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & 89.2{\tiny$\pm$0.3} \\
+ & SVHN & 26.0{\tiny$\pm$0.3} & 26.1{\tiny$\pm$0.3} & 25.0{\tiny$\pm$0.3} & 28.2{\tiny$\pm$0.3} & 26.5{\tiny$\pm$0.3} & 25.0{\tiny$\pm$0.3} & 25.1{\tiny$\pm$0.3} & 25.2{\tiny$\pm$0.3} & 26.0{\tiny$\pm$0.3} & 26.0{\tiny$\pm$0.3} & 26.2{\tiny$\pm$0.3} & \textbf{28.3{\tiny$\pm$0.3}} \\
+\midrule
+ResNet-50 (IN-1k) & CIFAR-100 & 85.9{\tiny$\pm$0.4} & 86.1{\tiny$\pm$0.4} & 83.1{\tiny$\pm$0.5} & \textbf{87.2{\tiny$\pm$0.4}} & 86.2{\tiny$\pm$0.4} & 83.2{\tiny$\pm$0.5} & 83.8{\tiny$\pm$0.5} & 83.8{\tiny$\pm$0.5} & 85.4{\tiny$\pm$0.5} & 85.5{\tiny$\pm$0.4} & 86.3{\tiny$\pm$0.4} & \textbf{87.2{\tiny$\pm$0.4}} \\
+ & CUB & 90.9{\tiny$\pm$0.4} & 91.1{\tiny$\pm$0.4} & 87.8{\tiny$\pm$0.5} & \textbf{91.7{\tiny$\pm$0.4}} & 90.7{\tiny$\pm$0.4} & 88.0{\tiny$\pm$0.5} & 88.4{\tiny$\pm$0.5} & 88.4{\tiny$\pm$0.5} & 89.8{\tiny$\pm$0.5} & 89.8{\tiny$\pm$0.5} & 91.1{\tiny$\pm$0.4} & 91.6{\tiny$\pm$0.4} \\
+ & DTD & 80.7{\tiny$\pm$0.5} & 80.4{\tiny$\pm$0.5} & 78.6{\tiny$\pm$0.5} & \textbf{81.8{\tiny$\pm$0.5}} & 81.1{\tiny$\pm$0.5} & 78.6{\tiny$\pm$0.5} & 78.4{\tiny$\pm$0.5} & 78.5{\tiny$\pm$0.5} & 80.4{\tiny$\pm$0.5} & 80.3{\tiny$\pm$0.5} & 81.0{\tiny$\pm$0.5} & \textbf{81.8{\tiny$\pm$0.5}} \\
+ & EuroSAT & 76.5{\tiny$\pm$0.4} & 76.6{\tiny$\pm$0.4} & 71.7{\tiny$\pm$0.4} & 80.3{\tiny$\pm$0.3} & 78.1{\tiny$\pm$0.3} & 71.8{\tiny$\pm$0.4} & 72.8{\tiny$\pm$0.4} & 72.8{\tiny$\pm$0.4} & 75.2{\tiny$\pm$0.4} & 75.6{\tiny$\pm$0.4} & 76.6{\tiny$\pm$0.4} & \textbf{80.5{\tiny$\pm$0.3}} \\
+ & Flowers & 93.3{\tiny$\pm$0.3} & 94.2{\tiny$\pm$0.3} & 92.3{\tiny$\pm$0.4} & \textbf{95.2{\tiny$\pm$0.3}} & 94.8{\tiny$\pm$0.3} & 92.8{\tiny$\pm$0.4} & 91.6{\tiny$\pm$0.4} & 91.7{\tiny$\pm$0.4} & 92.3{\tiny$\pm$0.4} & 92.8{\tiny$\pm$0.3} & 94.2{\tiny$\pm$0.3} & 95.1{\tiny$\pm$0.3} \\
+ & GTSRB & 83.0{\tiny$\pm$0.5} & 83.5{\tiny$\pm$0.5} & 84.6{\tiny$\pm$0.5} & 87.6{\tiny$\pm$0.5} & 86.8{\tiny$\pm$0.5} & 84.7{\tiny$\pm$0.5} & 81.1{\tiny$\pm$0.5} & 82.5{\tiny$\pm$0.5} & 83.2{\tiny$\pm$0.5} & 85.0{\tiny$\pm$0.5} & 85.1{\tiny$\pm$0.5} & \textbf{87.7{\tiny$\pm$0.4}} \\
+ & Omniglot & 90.5{\tiny$\pm$0.4} & 91.2{\tiny$\pm$0.4} & 90.4{\tiny$\pm$0.4} & \textbf{93.9{\tiny$\pm$0.3}} & 92.7{\tiny$\pm$0.3} & 90.5{\tiny$\pm$0.4} & 89.3{\tiny$\pm$0.4} & 89.5{\tiny$\pm$0.4} & 89.6{\tiny$\pm$0.4} & 90.8{\tiny$\pm$0.4} & 91.6{\tiny$\pm$0.3} & \textbf{93.9{\tiny$\pm$0.3}} \\
+ & Pets & 96.1{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 94.8{\tiny$\pm$0.4} & \textbf{96.5{\tiny$\pm$0.3}} & 96.0{\tiny$\pm$0.3} & 94.8{\tiny$\pm$0.4} & 95.1{\tiny$\pm$0.4} & 95.1{\tiny$\pm$0.4} & 95.7{\tiny$\pm$0.4} & 95.8{\tiny$\pm$0.4} & 95.6{\tiny$\pm$0.4} & \textbf{96.5{\tiny$\pm$0.3}} \\
+ & RESISC45 & 82.6{\tiny$\pm$0.4} & 83.1{\tiny$\pm$0.4} & 80.4{\tiny$\pm$0.5} & \textbf{85.3{\tiny$\pm$0.4}} & 84.3{\tiny$\pm$0.4} & 80.6{\tiny$\pm$0.5} & 80.6{\tiny$\pm$0.5} & 80.6{\tiny$\pm$0.5} & 82.0{\tiny$\pm$0.4} & 82.2{\tiny$\pm$0.4} & 83.4{\tiny$\pm$0.4} & \textbf{85.3{\tiny$\pm$0.4}} \\
+ & SVHN & 32.7{\tiny$\pm$0.4} & 32.4{\tiny$\pm$0.4} & 30.4{\tiny$\pm$0.4} & \textbf{34.7{\tiny$\pm$0.4}} & 32.8{\tiny$\pm$0.4} & 30.4{\tiny$\pm$0.4} & 30.9{\tiny$\pm$0.3} & 31.1{\tiny$\pm$0.3} & 32.7{\tiny$\pm$0.4} & 32.5{\tiny$\pm$0.4} & 32.8{\tiny$\pm$0.4} & 34.6{\tiny$\pm$0.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\begin{table*}[p]
+\centering
+\caption{All cells: transductive 1-shot accuracy (\%) $\pm$ 95\% CI (1000 episodes), quotient features, hyper-parameters calibrated on base classes.}
+\label{tab:full_t_quot1}
+\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{llccccccccc}
+\toprule
+Encoder & Dataset & Soft-km & PT-MAP & LP & BD-CSPN & LapShot & TIM-GD & DFI-P & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+DINOv2 ViT-S/14 & CIFAR-100 & 96.3{\tiny$\pm$0.4} & 96.8{\tiny$\pm$0.4} & 94.4{\tiny$\pm$0.4} & 94.3{\tiny$\pm$0.4} & 95.5{\tiny$\pm$0.4} & 96.3{\tiny$\pm$0.4} & 94.1{\tiny$\pm$0.4} & \textbf{97.0{\tiny$\pm$0.4}} & 96.3{\tiny$\pm$0.4} \\
+ & CUB & 98.5{\tiny$\pm$0.3} & \textbf{98.8{\tiny$\pm$0.2}} & 98.0{\tiny$\pm$0.3} & 97.9{\tiny$\pm$0.3} & 98.2{\tiny$\pm$0.3} & 98.7{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.3} & \textbf{98.8{\tiny$\pm$0.2}} & 98.7{\tiny$\pm$0.2} \\
+ & DTD & 88.0{\tiny$\pm$0.7} & 88.4{\tiny$\pm$0.7} & 82.2{\tiny$\pm$0.7} & 82.7{\tiny$\pm$0.7} & 85.3{\tiny$\pm$0.7} & 86.9{\tiny$\pm$0.7} & 81.6{\tiny$\pm$0.7} & \textbf{89.0{\tiny$\pm$0.7}} & 86.9{\tiny$\pm$0.7} \\
+ & EuroSAT & 77.2{\tiny$\pm$0.7} & 77.1{\tiny$\pm$0.7} & 71.5{\tiny$\pm$0.5} & 70.6{\tiny$\pm$0.5} & 75.1{\tiny$\pm$0.6} & 73.7{\tiny$\pm$0.6} & 71.5{\tiny$\pm$0.5} & \textbf{78.1{\tiny$\pm$0.7}} & 73.7{\tiny$\pm$0.6} \\
+ & Flowers & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.1} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.1} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 85.6{\tiny$\pm$0.7} & 87.0{\tiny$\pm$0.8} & 81.5{\tiny$\pm$0.7} & 82.0{\tiny$\pm$0.7} & 83.7{\tiny$\pm$0.7} & 85.5{\tiny$\pm$0.7} & 81.5{\tiny$\pm$0.7} & \textbf{87.1{\tiny$\pm$0.8}} & 85.5{\tiny$\pm$0.7} \\
+ & Omniglot & 99.1{\tiny$\pm$0.1} & \textbf{99.4{\tiny$\pm$0.1}} & 98.4{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.9{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.1}} & 99.1{\tiny$\pm$0.1} \\
+ & Pets & 98.1{\tiny$\pm$0.3} & 98.2{\tiny$\pm$0.3} & 97.2{\tiny$\pm$0.3} & 97.2{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.3} & 98.2{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & \textbf{98.3{\tiny$\pm$0.3}} & 98.2{\tiny$\pm$0.3} \\
+ & RESISC45 & 92.0{\tiny$\pm$0.6} & 92.6{\tiny$\pm$0.5} & 87.8{\tiny$\pm$0.6} & 86.5{\tiny$\pm$0.6} & 89.7{\tiny$\pm$0.6} & 91.1{\tiny$\pm$0.5} & 87.9{\tiny$\pm$0.6} & \textbf{92.9{\tiny$\pm$0.5}} & 91.1{\tiny$\pm$0.5} \\
+ & SVHN & 28.8{\tiny$\pm$0.5} & \textbf{29.2{\tiny$\pm$0.4}} & 27.4{\tiny$\pm$0.4} & 27.8{\tiny$\pm$0.4} & 26.7{\tiny$\pm$0.4} & 28.3{\tiny$\pm$0.4} & 27.4{\tiny$\pm$0.4} & 29.0{\tiny$\pm$0.4} & 28.3{\tiny$\pm$0.4} \\
+\midrule
+CLIP ViT-B/16 & CIFAR-100 & 94.6{\tiny$\pm$0.5} & 95.0{\tiny$\pm$0.5} & 91.4{\tiny$\pm$0.5} & 91.2{\tiny$\pm$0.5} & 92.9{\tiny$\pm$0.5} & 94.3{\tiny$\pm$0.4} & 90.9{\tiny$\pm$0.5} & \textbf{95.2{\tiny$\pm$0.5}} & 94.3{\tiny$\pm$0.4} \\
+ & CUB & 97.6{\tiny$\pm$0.3} & 98.0{\tiny$\pm$0.3} & 95.6{\tiny$\pm$0.4} & 95.6{\tiny$\pm$0.4} & 96.6{\tiny$\pm$0.4} & 97.7{\tiny$\pm$0.3} & 95.6{\tiny$\pm$0.4} & \textbf{98.1{\tiny$\pm$0.3}} & 97.7{\tiny$\pm$0.3} \\
+ & DTD & 85.1{\tiny$\pm$0.8} & 85.2{\tiny$\pm$0.8} & 79.3{\tiny$\pm$0.7} & 77.4{\tiny$\pm$0.7} & 81.0{\tiny$\pm$0.7} & 83.0{\tiny$\pm$0.8} & 78.5{\tiny$\pm$0.7} & \textbf{85.7{\tiny$\pm$0.8}} & 83.0{\tiny$\pm$0.8} \\
+ & EuroSAT & 74.2{\tiny$\pm$0.8} & 74.7{\tiny$\pm$0.8} & 69.8{\tiny$\pm$0.6} & 69.0{\tiny$\pm$0.6} & 72.5{\tiny$\pm$0.7} & 72.4{\tiny$\pm$0.7} & 69.8{\tiny$\pm$0.6} & \textbf{75.4{\tiny$\pm$0.8}} & 72.4{\tiny$\pm$0.7} \\
+ & Flowers & 99.7{\tiny$\pm$0.1} & \textbf{99.8{\tiny$\pm$0.1}} & 99.2{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 99.5{\tiny$\pm$0.1} & \textbf{99.8{\tiny$\pm$0.1}} & 99.1{\tiny$\pm$0.2} & \textbf{99.8{\tiny$\pm$0.1}} & \textbf{99.8{\tiny$\pm$0.1}} \\
+ & GTSRB & 91.6{\tiny$\pm$0.6} & 92.5{\tiny$\pm$0.6} & 90.6{\tiny$\pm$0.5} & 89.8{\tiny$\pm$0.6} & 90.8{\tiny$\pm$0.6} & \textbf{93.3{\tiny$\pm$0.6}} & 90.1{\tiny$\pm$0.5} & 93.0{\tiny$\pm$0.6} & \textbf{93.3{\tiny$\pm$0.6}} \\
+ & Omniglot & 99.1{\tiny$\pm$0.1} & \textbf{99.4{\tiny$\pm$0.1}} & 98.4{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.9{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.1}} & 98.3{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.1}} & \textbf{99.4{\tiny$\pm$0.1}} \\
+ & Pets & 97.8{\tiny$\pm$0.3} & 98.3{\tiny$\pm$0.3} & 95.3{\tiny$\pm$0.4} & 95.1{\tiny$\pm$0.4} & 96.6{\tiny$\pm$0.4} & 98.0{\tiny$\pm$0.3} & 95.1{\tiny$\pm$0.4} & \textbf{98.4{\tiny$\pm$0.3}} & 98.0{\tiny$\pm$0.3} \\
+ & RESISC45 & 97.0{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.3} & 95.0{\tiny$\pm$0.3} & 94.2{\tiny$\pm$0.4} & 96.2{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & 94.9{\tiny$\pm$0.4} & \textbf{97.6{\tiny$\pm$0.3}} & 97.1{\tiny$\pm$0.3} \\
+ & SVHN & 41.7{\tiny$\pm$0.7} & 41.4{\tiny$\pm$0.6} & 37.4{\tiny$\pm$0.5} & 37.9{\tiny$\pm$0.5} & 38.6{\tiny$\pm$0.6} & 39.6{\tiny$\pm$0.5} & 37.4{\tiny$\pm$0.5} & \textbf{41.9{\tiny$\pm$0.6}} & 39.6{\tiny$\pm$0.5} \\
+\midrule
+DINO ViT-S/16 & CIFAR-100 & 93.6{\tiny$\pm$0.5} & 94.3{\tiny$\pm$0.5} & 90.1{\tiny$\pm$0.6} & 89.2{\tiny$\pm$0.6} & 92.1{\tiny$\pm$0.5} & 92.9{\tiny$\pm$0.5} & 89.9{\tiny$\pm$0.6} & \textbf{94.5{\tiny$\pm$0.5}} & 92.9{\tiny$\pm$0.5} \\
+ & CUB & 97.0{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.3} & 95.2{\tiny$\pm$0.4} & 95.1{\tiny$\pm$0.4} & 96.1{\tiny$\pm$0.4} & 97.3{\tiny$\pm$0.3} & 95.1{\tiny$\pm$0.4} & \textbf{97.7{\tiny$\pm$0.3}} & 97.3{\tiny$\pm$0.3} \\
+ & DTD & 82.5{\tiny$\pm$0.8} & 82.6{\tiny$\pm$0.8} & 76.4{\tiny$\pm$0.7} & 74.1{\tiny$\pm$0.7} & 78.6{\tiny$\pm$0.8} & 79.9{\tiny$\pm$0.8} & 75.8{\tiny$\pm$0.7} & \textbf{83.3{\tiny$\pm$0.8}} & 79.9{\tiny$\pm$0.8} \\
+ & EuroSAT & 90.0{\tiny$\pm$0.6} & 90.5{\tiny$\pm$0.5} & 82.6{\tiny$\pm$0.5} & 79.6{\tiny$\pm$0.5} & 85.7{\tiny$\pm$0.5} & 82.7{\tiny$\pm$0.5} & 82.6{\tiny$\pm$0.5} & \textbf{91.1{\tiny$\pm$0.5}} & 82.7{\tiny$\pm$0.5} \\
+ & Flowers & 99.4{\tiny$\pm$0.1} & 99.6{\tiny$\pm$0.2} & 98.9{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 99.2{\tiny$\pm$0.2} & 99.6{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.2} & \textbf{99.7{\tiny$\pm$0.1}} & 99.6{\tiny$\pm$0.1} \\
+ & GTSRB & 87.4{\tiny$\pm$0.7} & \textbf{88.7{\tiny$\pm$0.7}} & 86.0{\tiny$\pm$0.6} & 86.3{\tiny$\pm$0.7} & 87.3{\tiny$\pm$0.7} & \textbf{88.7{\tiny$\pm$0.7}} & 86.0{\tiny$\pm$0.6} & \textbf{88.7{\tiny$\pm$0.7}} & \textbf{88.7{\tiny$\pm$0.7}} \\
+ & Omniglot & 99.0{\tiny$\pm$0.2} & \textbf{99.4{\tiny$\pm$0.2}} & 98.5{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 99.0{\tiny$\pm$0.2} & 99.2{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 99.3{\tiny$\pm$0.2} & 99.2{\tiny$\pm$0.2} \\
+ & Pets & 97.7{\tiny$\pm$0.3} & 97.9{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.4} & 96.2{\tiny$\pm$0.4} & 96.9{\tiny$\pm$0.4} & 97.9{\tiny$\pm$0.3} & 96.1{\tiny$\pm$0.4} & \textbf{98.1{\tiny$\pm$0.3}} & 97.9{\tiny$\pm$0.3} \\
+ & RESISC45 & 94.4{\tiny$\pm$0.4} & 95.0{\tiny$\pm$0.4} & 90.1{\tiny$\pm$0.5} & 87.8{\tiny$\pm$0.5} & 91.8{\tiny$\pm$0.5} & 93.0{\tiny$\pm$0.4} & 90.1{\tiny$\pm$0.5} & \textbf{95.1{\tiny$\pm$0.4}} & 93.0{\tiny$\pm$0.4} \\
+ & SVHN & 36.3{\tiny$\pm$0.5} & \textbf{37.1{\tiny$\pm$0.5}} & 32.3{\tiny$\pm$0.4} & 32.7{\tiny$\pm$0.4} & 32.5{\tiny$\pm$0.5} & 33.9{\tiny$\pm$0.4} & 32.3{\tiny$\pm$0.4} & 36.2{\tiny$\pm$0.5} & 33.9{\tiny$\pm$0.4} \\
+\midrule
+ViT-S/16 (IN-21k) & CIFAR-100 & 96.2{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.4} & 93.7{\tiny$\pm$0.4} & 93.8{\tiny$\pm$0.4} & 95.3{\tiny$\pm$0.4} & 96.0{\tiny$\pm$0.3} & 93.3{\tiny$\pm$0.4} & \textbf{96.8{\tiny$\pm$0.3}} & 96.0{\tiny$\pm$0.3} \\
+ & CUB & 98.4{\tiny$\pm$0.3} & \textbf{98.7{\tiny$\pm$0.2}} & 97.8{\tiny$\pm$0.3} & 97.9{\tiny$\pm$0.3} & 98.2{\tiny$\pm$0.3} & \textbf{98.7{\tiny$\pm$0.2}} & 97.7{\tiny$\pm$0.3} & \textbf{98.7{\tiny$\pm$0.2}} & \textbf{98.7{\tiny$\pm$0.2}} \\
+ & DTD & 82.3{\tiny$\pm$0.8} & 82.3{\tiny$\pm$0.8} & 77.4{\tiny$\pm$0.7} & 75.0{\tiny$\pm$0.8} & 79.1{\tiny$\pm$0.8} & 80.1{\tiny$\pm$0.8} & 76.7{\tiny$\pm$0.7} & \textbf{83.1{\tiny$\pm$0.8}} & 80.1{\tiny$\pm$0.8} \\
+ & EuroSAT & 81.6{\tiny$\pm$0.7} & 81.5{\tiny$\pm$0.7} & 74.0{\tiny$\pm$0.6} & 69.8{\tiny$\pm$0.6} & 76.6{\tiny$\pm$0.6} & 73.4{\tiny$\pm$0.6} & 74.0{\tiny$\pm$0.6} & \textbf{82.0{\tiny$\pm$0.7}} & 73.4{\tiny$\pm$0.6} \\
+ & Flowers & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.1} & 99.9{\tiny$\pm$0.1} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 83.5{\tiny$\pm$0.8} & \textbf{84.4{\tiny$\pm$0.8}} & 78.5{\tiny$\pm$0.7} & 78.7{\tiny$\pm$0.7} & 80.8{\tiny$\pm$0.7} & 83.0{\tiny$\pm$0.8} & 78.5{\tiny$\pm$0.7} & 84.3{\tiny$\pm$0.8} & 83.0{\tiny$\pm$0.8} \\
+ & Omniglot & 98.7{\tiny$\pm$0.2} & \textbf{99.1{\tiny$\pm$0.2}} & 97.9{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.8{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.2} & 99.0{\tiny$\pm$0.2} & 98.8{\tiny$\pm$0.2} \\
+ & Pets & 97.6{\tiny$\pm$0.3} & 97.8{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.4} & 96.3{\tiny$\pm$0.4} & 97.0{\tiny$\pm$0.4} & 97.9{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.4} & \textbf{98.0{\tiny$\pm$0.3}} & 97.9{\tiny$\pm$0.3} \\
+ & RESISC45 & 92.2{\tiny$\pm$0.5} & 92.7{\tiny$\pm$0.5} & 86.9{\tiny$\pm$0.5} & 84.5{\tiny$\pm$0.6} & 89.1{\tiny$\pm$0.6} & 90.5{\tiny$\pm$0.5} & 86.9{\tiny$\pm$0.5} & \textbf{92.9{\tiny$\pm$0.5}} & 90.5{\tiny$\pm$0.5} \\
+ & SVHN & 27.7{\tiny$\pm$0.4} & \textbf{28.3{\tiny$\pm$0.4}} & 26.3{\tiny$\pm$0.4} & 27.1{\tiny$\pm$0.4} & 25.7{\tiny$\pm$0.4} & 27.5{\tiny$\pm$0.4} & 26.3{\tiny$\pm$0.4} & 28.0{\tiny$\pm$0.4} & 27.5{\tiny$\pm$0.4} \\
+\midrule
+ResNet-50 (IN-1k) & CIFAR-100 & 90.4{\tiny$\pm$0.6} & \textbf{90.5{\tiny$\pm$0.6}} & 84.7{\tiny$\pm$0.6} & 80.4{\tiny$\pm$0.7} & 86.2{\tiny$\pm$0.6} & 86.2{\tiny$\pm$0.6} & 84.4{\tiny$\pm$0.6} & \textbf{90.5{\tiny$\pm$0.6}} & 86.2{\tiny$\pm$0.6} \\
+ & CUB & 94.9{\tiny$\pm$0.5} & \textbf{95.0{\tiny$\pm$0.5}} & 90.5{\tiny$\pm$0.6} & 88.6{\tiny$\pm$0.6} & 92.3{\tiny$\pm$0.5} & 93.3{\tiny$\pm$0.5} & 90.2{\tiny$\pm$0.6} & \textbf{95.0{\tiny$\pm$0.5}} & 93.3{\tiny$\pm$0.5} \\
+ & DTD & 76.5{\tiny$\pm$0.9} & 76.1{\tiny$\pm$0.9} & 72.2{\tiny$\pm$0.7} & 67.0{\tiny$\pm$0.8} & 72.0{\tiny$\pm$0.8} & 72.1{\tiny$\pm$0.8} & 71.4{\tiny$\pm$0.8} & \textbf{76.8{\tiny$\pm$0.9}} & 72.1{\tiny$\pm$0.8} \\
+ & EuroSAT & \textbf{76.9{\tiny$\pm$0.7}} & 73.1{\tiny$\pm$0.6} & 69.2{\tiny$\pm$0.6} & 60.9{\tiny$\pm$0.5} & 70.4{\tiny$\pm$0.7} & 65.8{\tiny$\pm$0.6} & 69.2{\tiny$\pm$0.6} & 75.9{\tiny$\pm$0.7} & 65.8{\tiny$\pm$0.6} \\
+ & Flowers & 98.1{\tiny$\pm$0.2} & \textbf{98.4{\tiny$\pm$0.2}} & 95.9{\tiny$\pm$0.3} & 94.3{\tiny$\pm$0.4} & 96.6{\tiny$\pm$0.3} & 97.2{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.3} & \textbf{98.4{\tiny$\pm$0.2}} & 97.2{\tiny$\pm$0.3} \\
+ & GTSRB & 88.9{\tiny$\pm$0.6} & \textbf{90.2{\tiny$\pm$0.7}} & 86.3{\tiny$\pm$0.6} & 85.2{\tiny$\pm$0.6} & 87.1{\tiny$\pm$0.6} & 89.0{\tiny$\pm$0.6} & 86.3{\tiny$\pm$0.6} & 90.1{\tiny$\pm$0.7} & 89.0{\tiny$\pm$0.6} \\
+ & Omniglot & 98.3{\tiny$\pm$0.2} & 98.6{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.3} & 98.0{\tiny$\pm$0.2} & 96.4{\tiny$\pm$0.3} & \textbf{98.7{\tiny$\pm$0.2}} & 98.0{\tiny$\pm$0.2} \\
+ & Pets & 96.8{\tiny$\pm$0.4} & 96.8{\tiny$\pm$0.4} & 95.4{\tiny$\pm$0.4} & 95.2{\tiny$\pm$0.4} & 96.2{\tiny$\pm$0.4} & 96.6{\tiny$\pm$0.4} & 95.1{\tiny$\pm$0.4} & \textbf{97.1{\tiny$\pm$0.4}} & 96.6{\tiny$\pm$0.4} \\
+ & RESISC45 & 88.2{\tiny$\pm$0.6} & \textbf{88.4{\tiny$\pm$0.6}} & 82.4{\tiny$\pm$0.6} & 76.8{\tiny$\pm$0.7} & 83.6{\tiny$\pm$0.6} & 83.7{\tiny$\pm$0.6} & 82.4{\tiny$\pm$0.6} & 88.2{\tiny$\pm$0.6} & 83.7{\tiny$\pm$0.6} \\
+ & SVHN & \textbf{32.4{\tiny$\pm$0.5}} & 31.6{\tiny$\pm$0.4} & 30.5{\tiny$\pm$0.4} & 29.3{\tiny$\pm$0.4} & 28.4{\tiny$\pm$0.4} & 30.5{\tiny$\pm$0.4} & 30.5{\tiny$\pm$0.4} & 32.3{\tiny$\pm$0.4} & 30.5{\tiny$\pm$0.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\begin{table*}[p]
+\centering
+\caption{All cells: transductive 5-shot accuracy (\%) $\pm$ 95\% CI (1000 episodes), quotient features, hyper-parameters calibrated on base classes.}
+\label{tab:full_t_quot5}
+\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{llccccccccc}
+\toprule
+Encoder & Dataset & Soft-km & PT-MAP & LP & BD-CSPN & LapShot & TIM-GD & DFI-P & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+DINOv2 ViT-S/14 & CIFAR-100 & 97.1{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 96.6{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.2} & 97.1{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 96.3{\tiny$\pm$0.3} & \textbf{97.8{\tiny$\pm$0.2}} & \textbf{97.8{\tiny$\pm$0.2}} \\
+ & CUB & 98.9{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & 99.2{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.1} & 99.2{\tiny$\pm$0.1} & \textbf{99.3{\tiny$\pm$0.1}} \\
+ & DTD & 91.6{\tiny$\pm$0.4} & 92.3{\tiny$\pm$0.4} & 90.7{\tiny$\pm$0.4} & 91.3{\tiny$\pm$0.4} & 91.7{\tiny$\pm$0.4} & 93.1{\tiny$\pm$0.4} & 90.1{\tiny$\pm$0.4} & \textbf{93.4{\tiny$\pm$0.4}} & \textbf{93.4{\tiny$\pm$0.4}} \\
+ & EuroSAT & 86.1{\tiny$\pm$0.3} & 86.9{\tiny$\pm$0.3} & 84.3{\tiny$\pm$0.3} & 85.9{\tiny$\pm$0.3} & 86.0{\tiny$\pm$0.3} & 88.7{\tiny$\pm$0.3} & 84.3{\tiny$\pm$0.3} & 87.2{\tiny$\pm$0.3} & \textbf{89.6{\tiny$\pm$0.3}} \\
+ & Flowers & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 92.8{\tiny$\pm$0.5} & 94.2{\tiny$\pm$0.4} & 92.1{\tiny$\pm$0.4} & 92.6{\tiny$\pm$0.4} & 93.1{\tiny$\pm$0.4} & 94.7{\tiny$\pm$0.4} & 92.1{\tiny$\pm$0.4} & \textbf{94.9{\tiny$\pm$0.4}} & 94.7{\tiny$\pm$0.4} \\
+ & Omniglot & 99.3{\tiny$\pm$0.1} & 99.5{\tiny$\pm$0.1} & 99.2{\tiny$\pm$0.1} & 99.2{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} & 99.0{\tiny$\pm$0.1} & 99.5{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} \\
+ & Pets & 98.8{\tiny$\pm$0.2} & 98.9{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.7{\tiny$\pm$0.2} & 98.6{\tiny$\pm$0.2} & \textbf{99.1{\tiny$\pm$0.2}} & 98.4{\tiny$\pm$0.2} & 99.0{\tiny$\pm$0.1} & \textbf{99.1{\tiny$\pm$0.2}} \\
+ & RESISC45 & 94.6{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 94.0{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.2} & 93.9{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.2} & \textbf{96.1{\tiny$\pm$0.2}} \\
+ & SVHN & 37.4{\tiny$\pm$0.4} & 38.4{\tiny$\pm$0.4} & 33.4{\tiny$\pm$0.4} & 37.0{\tiny$\pm$0.4} & 35.9{\tiny$\pm$0.4} & 37.2{\tiny$\pm$0.4} & 33.4{\tiny$\pm$0.4} & \textbf{38.6{\tiny$\pm$0.4}} & 37.6{\tiny$\pm$0.4} \\
+\midrule
+CLIP ViT-B/16 & CIFAR-100 & 95.9{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.2} & 94.8{\tiny$\pm$0.3} & 95.5{\tiny$\pm$0.3} & 95.7{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.2} & 94.3{\tiny$\pm$0.3} & \textbf{96.8{\tiny$\pm$0.2}} & \textbf{96.8{\tiny$\pm$0.2}} \\
+ & CUB & 98.3{\tiny$\pm$0.2} & 98.6{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.2} & 98.0{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.6{\tiny$\pm$0.2} & 97.8{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} & \textbf{98.7{\tiny$\pm$0.2}} \\
+ & DTD & 90.1{\tiny$\pm$0.4} & 90.7{\tiny$\pm$0.4} & 88.6{\tiny$\pm$0.4} & 89.1{\tiny$\pm$0.4} & 89.8{\tiny$\pm$0.4} & 91.4{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & \textbf{91.7{\tiny$\pm$0.4}} & 91.5{\tiny$\pm$0.4} \\
+ & EuroSAT & 84.5{\tiny$\pm$0.3} & 85.6{\tiny$\pm$0.3} & 83.8{\tiny$\pm$0.3} & 85.6{\tiny$\pm$0.3} & 84.8{\tiny$\pm$0.3} & 88.6{\tiny$\pm$0.3} & 83.8{\tiny$\pm$0.3} & 85.9{\tiny$\pm$0.3} & \textbf{89.6{\tiny$\pm$0.3}} \\
+ & Flowers & 99.7{\tiny$\pm$0.0} & 99.8{\tiny$\pm$0.0} & 99.6{\tiny$\pm$0.1} & 99.7{\tiny$\pm$0.0} & 99.7{\tiny$\pm$0.0} & \textbf{99.9{\tiny$\pm$0.0}} & 99.6{\tiny$\pm$0.1} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} \\
+ & GTSRB & 95.9{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.3} & 96.5{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.3} & 98.1{\tiny$\pm$0.2} & 96.4{\tiny$\pm$0.3} & 97.9{\tiny$\pm$0.2} & \textbf{98.2{\tiny$\pm$0.2}} \\
+ & Omniglot & 99.3{\tiny$\pm$0.1} & 99.4{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} & 99.0{\tiny$\pm$0.1} & 99.5{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} \\
+ & Pets & 98.5{\tiny$\pm$0.2} & 98.8{\tiny$\pm$0.2} & 97.8{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & \textbf{98.9{\tiny$\pm$0.2}} & 97.5{\tiny$\pm$0.2} & 98.8{\tiny$\pm$0.2} & \textbf{98.9{\tiny$\pm$0.2}} \\
+ & RESISC45 & 97.5{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.1} & 97.4{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.1} & 97.2{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.1} & \textbf{98.4{\tiny$\pm$0.1}} \\
+ & SVHN & 55.3{\tiny$\pm$0.5} & 55.2{\tiny$\pm$0.4} & 50.6{\tiny$\pm$0.4} & 53.7{\tiny$\pm$0.4} & 53.7{\tiny$\pm$0.4} & 55.2{\tiny$\pm$0.4} & 50.6{\tiny$\pm$0.4} & 55.7{\tiny$\pm$0.4} & \textbf{56.3{\tiny$\pm$0.4}} \\
+\midrule
+DINO ViT-S/16 & CIFAR-100 & 95.4{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 94.9{\tiny$\pm$0.3} & 95.1{\tiny$\pm$0.3} & 96.2{\tiny$\pm$0.3} & 94.2{\tiny$\pm$0.3} & \textbf{96.5{\tiny$\pm$0.3}} & 96.4{\tiny$\pm$0.3} \\
+ & CUB & 97.9{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.2}} & 97.3{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.2}} \\
+ & DTD & 88.6{\tiny$\pm$0.4} & 89.2{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 88.4{\tiny$\pm$0.4} & 89.6{\tiny$\pm$0.4} & 86.2{\tiny$\pm$0.5} & \textbf{90.1{\tiny$\pm$0.4}} & 89.9{\tiny$\pm$0.4} \\
+ & EuroSAT & 94.2{\tiny$\pm$0.2} & 94.9{\tiny$\pm$0.2} & 92.1{\tiny$\pm$0.2} & 92.5{\tiny$\pm$0.2} & 93.5{\tiny$\pm$0.2} & 94.6{\tiny$\pm$0.2} & 92.1{\tiny$\pm$0.2} & 94.9{\tiny$\pm$0.2} & \textbf{95.6{\tiny$\pm$0.2}} \\
+ & Flowers & 99.6{\tiny$\pm$0.1} & 99.8{\tiny$\pm$0.0} & 99.5{\tiny$\pm$0.1} & 99.5{\tiny$\pm$0.1} & 99.6{\tiny$\pm$0.1} & \textbf{99.9{\tiny$\pm$0.0}} & 99.5{\tiny$\pm$0.1} & 99.8{\tiny$\pm$0.0} & \textbf{99.9{\tiny$\pm$0.0}} \\
+ & GTSRB & 94.4{\tiny$\pm$0.4} & 95.5{\tiny$\pm$0.4} & 94.7{\tiny$\pm$0.4} & 94.7{\tiny$\pm$0.4} & 94.9{\tiny$\pm$0.4} & \textbf{96.3{\tiny$\pm$0.4}} & 94.7{\tiny$\pm$0.4} & \textbf{96.3{\tiny$\pm$0.4}} & \textbf{96.3{\tiny$\pm$0.4}} \\
+ & Omniglot & 99.3{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} & 99.3{\tiny$\pm$0.1} & 99.2{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} & 99.1{\tiny$\pm$0.1} & 99.5{\tiny$\pm$0.1} & \textbf{99.6{\tiny$\pm$0.1}} \\
+ & Pets & 98.3{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 97.8{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & \textbf{98.8{\tiny$\pm$0.2}} & 97.7{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.7{\tiny$\pm$0.2} \\
+ & RESISC45 & 96.1{\tiny$\pm$0.2} & 97.0{\tiny$\pm$0.2} & 95.4{\tiny$\pm$0.2} & 95.1{\tiny$\pm$0.2} & 95.9{\tiny$\pm$0.2} & 96.9{\tiny$\pm$0.2} & 95.4{\tiny$\pm$0.2} & \textbf{97.3{\tiny$\pm$0.2}} & 97.2{\tiny$\pm$0.2} \\
+ & SVHN & 48.1{\tiny$\pm$0.4} & 48.9{\tiny$\pm$0.4} & 41.3{\tiny$\pm$0.4} & 45.9{\tiny$\pm$0.4} & 45.3{\tiny$\pm$0.4} & 46.6{\tiny$\pm$0.4} & 41.3{\tiny$\pm$0.4} & \textbf{49.3{\tiny$\pm$0.4}} & 47.4{\tiny$\pm$0.4} \\
+\midrule
+ViT-S/16 (IN-21k) & CIFAR-100 & 96.8{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.2} & 96.1{\tiny$\pm$0.3} & 96.5{\tiny$\pm$0.2} & 96.7{\tiny$\pm$0.2} & 97.4{\tiny$\pm$0.2} & 95.7{\tiny$\pm$0.3} & \textbf{97.5{\tiny$\pm$0.2}} & \textbf{97.5{\tiny$\pm$0.2}} \\
+ & CUB & 98.9{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.2} & 98.8{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.2} & 99.1{\tiny$\pm$0.1} & \textbf{99.2{\tiny$\pm$0.1}} \\
+ & DTD & 88.7{\tiny$\pm$0.4} & 89.4{\tiny$\pm$0.4} & 87.6{\tiny$\pm$0.4} & 87.8{\tiny$\pm$0.4} & 88.5{\tiny$\pm$0.4} & 89.8{\tiny$\pm$0.4} & 86.8{\tiny$\pm$0.5} & \textbf{90.2{\tiny$\pm$0.4}} & \textbf{90.2{\tiny$\pm$0.4}} \\
+ & EuroSAT & 89.9{\tiny$\pm$0.2} & 90.0{\tiny$\pm$0.3} & 86.8{\tiny$\pm$0.3} & 87.8{\tiny$\pm$0.3} & 88.9{\tiny$\pm$0.3} & 90.3{\tiny$\pm$0.3} & 86.8{\tiny$\pm$0.3} & 90.4{\tiny$\pm$0.2} & \textbf{91.5{\tiny$\pm$0.2}} \\
+ & Flowers & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 91.8{\tiny$\pm$0.5} & 92.8{\tiny$\pm$0.5} & 91.1{\tiny$\pm$0.5} & 91.6{\tiny$\pm$0.4} & 92.1{\tiny$\pm$0.5} & 93.7{\tiny$\pm$0.5} & 91.1{\tiny$\pm$0.5} & \textbf{94.1{\tiny$\pm$0.5}} & 93.9{\tiny$\pm$0.5} \\
+ & Omniglot & 99.0{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & \textbf{99.4{\tiny$\pm$0.1}} & 98.9{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & \textbf{99.4{\tiny$\pm$0.1}} \\
+ & Pets & 98.3{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.0{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} & 97.2{\tiny$\pm$0.3} & 98.4{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} \\
+ & RESISC45 & 94.5{\tiny$\pm$0.3} & 95.6{\tiny$\pm$0.2} & 93.9{\tiny$\pm$0.3} & 93.6{\tiny$\pm$0.3} & 94.4{\tiny$\pm$0.3} & 95.7{\tiny$\pm$0.2} & 93.8{\tiny$\pm$0.3} & \textbf{96.0{\tiny$\pm$0.2}} & 95.9{\tiny$\pm$0.2} \\
+ & SVHN & 35.8{\tiny$\pm$0.4} & 36.6{\tiny$\pm$0.4} & 31.8{\tiny$\pm$0.4} & 35.4{\tiny$\pm$0.3} & 34.4{\tiny$\pm$0.4} & 35.7{\tiny$\pm$0.4} & 31.8{\tiny$\pm$0.4} & \textbf{36.9{\tiny$\pm$0.4}} & 35.9{\tiny$\pm$0.4} \\
+\midrule
+ResNet-50 (IN-1k) & CIFAR-100 & 92.7{\tiny$\pm$0.4} & 92.9{\tiny$\pm$0.4} & 91.3{\tiny$\pm$0.4} & 91.1{\tiny$\pm$0.4} & 92.2{\tiny$\pm$0.4} & 93.0{\tiny$\pm$0.4} & 90.9{\tiny$\pm$0.4} & \textbf{93.8{\tiny$\pm$0.4}} & 93.3{\tiny$\pm$0.4} \\
+ & CUB & 96.3{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 94.7{\tiny$\pm$0.3} & 94.9{\tiny$\pm$0.3} & 95.7{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 94.4{\tiny$\pm$0.3} & \textbf{96.9{\tiny$\pm$0.3}} & 96.8{\tiny$\pm$0.3} \\
+ & DTD & 84.7{\tiny$\pm$0.5} & 84.9{\tiny$\pm$0.5} & 84.0{\tiny$\pm$0.5} & 83.0{\tiny$\pm$0.5} & 83.8{\tiny$\pm$0.5} & 85.0{\tiny$\pm$0.5} & 82.7{\tiny$\pm$0.5} & \textbf{86.3{\tiny$\pm$0.5}} & 85.6{\tiny$\pm$0.5} \\
+ & EuroSAT & \textbf{88.2{\tiny$\pm$0.3}} & 86.2{\tiny$\pm$0.3} & 84.0{\tiny$\pm$0.3} & 83.3{\tiny$\pm$0.3} & 86.4{\tiny$\pm$0.3} & 86.6{\tiny$\pm$0.3} & 84.0{\tiny$\pm$0.3} & 87.9{\tiny$\pm$0.3} & 88.1{\tiny$\pm$0.3} \\
+ & Flowers & 98.7{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.2{\tiny$\pm$0.1} & 98.6{\tiny$\pm$0.1} & 99.2{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & \textbf{99.3{\tiny$\pm$0.1}} & \textbf{99.3{\tiny$\pm$0.1}} \\
+ & GTSRB & 95.1{\tiny$\pm$0.4} & 96.1{\tiny$\pm$0.4} & 94.8{\tiny$\pm$0.4} & 94.9{\tiny$\pm$0.3} & 95.2{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 94.8{\tiny$\pm$0.4} & \textbf{96.9{\tiny$\pm$0.3}} & 96.7{\tiny$\pm$0.3} \\
+ & Omniglot & 98.8{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.2} & \textbf{99.2{\tiny$\pm$0.1}} & \textbf{99.2{\tiny$\pm$0.1}} \\
+ & Pets & 97.9{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 97.4{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.3} & \textbf{98.2{\tiny$\pm$0.2}} & 97.2{\tiny$\pm$0.3} & 97.7{\tiny$\pm$0.3} & 98.1{\tiny$\pm$0.2} \\
+ & RESISC45 & 92.8{\tiny$\pm$0.3} & 93.5{\tiny$\pm$0.3} & 91.3{\tiny$\pm$0.3} & 90.5{\tiny$\pm$0.3} & 92.1{\tiny$\pm$0.3} & 93.4{\tiny$\pm$0.3} & 91.3{\tiny$\pm$0.3} & \textbf{94.3{\tiny$\pm$0.3}} & 93.8{\tiny$\pm$0.3} \\
+ & SVHN & \textbf{43.6{\tiny$\pm$0.4}} & 42.1{\tiny$\pm$0.4} & 39.6{\tiny$\pm$0.4} & 40.2{\tiny$\pm$0.4} & 40.8{\tiny$\pm$0.4} & 41.5{\tiny$\pm$0.4} & 39.6{\tiny$\pm$0.4} & 43.4{\tiny$\pm$0.4} & 42.1{\tiny$\pm$0.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\begin{table*}[p]
+\centering
+\caption{All cells: inductive 5-shot accuracy (\%) $\pm$ 95\% CI (1000 episodes), quotient features, hyper-parameters calibrated on base classes.}
+\label{tab:full_i_quot5}
+\setlength{\tabcolsep}{2.2pt}\scriptsize
+\begin{tabular}{llcccccccccccc}
+\toprule
+Encoder & Dataset & NCC (cos) & NCC (Eucl.) & 1-NN & LR & DSN & IMP & $k$-NN & F$k$NN & FRNN & Parzen & \textbf{DFI-I} & \textbf{DFI-L} \\
+\midrule
+DINOv2 ViT-S/14 & CIFAR-100 & \textbf{96.1{\tiny$\pm$0.3}} & 95.5{\tiny$\pm$0.3} & 94.8{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & 95.5{\tiny$\pm$0.3} & 94.8{\tiny$\pm$0.3} & 95.2{\tiny$\pm$0.3} & 95.2{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.3} & \textbf{96.1{\tiny$\pm$0.3}} & 95.8{\tiny$\pm$0.3} \\
+ & CUB & \textbf{98.7{\tiny$\pm$0.2}} & \textbf{98.7{\tiny$\pm$0.2}} & 98.5{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} & \textbf{98.7{\tiny$\pm$0.1}} & 98.6{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.6{\tiny$\pm$0.2} & \textbf{98.7{\tiny$\pm$0.2}} & \textbf{98.7{\tiny$\pm$0.2}} \\
+ & DTD & 89.1{\tiny$\pm$0.4} & 88.1{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.4} & 89.0{\tiny$\pm$0.4} & 88.4{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.4} & 87.2{\tiny$\pm$0.4} & 88.5{\tiny$\pm$0.4} & 88.5{\tiny$\pm$0.4} & \textbf{89.5{\tiny$\pm$0.4}} & 89.1{\tiny$\pm$0.4} \\
+ & EuroSAT & 83.4{\tiny$\pm$0.3} & 83.4{\tiny$\pm$0.3} & 77.9{\tiny$\pm$0.3} & \textbf{84.4{\tiny$\pm$0.3}} & 83.5{\tiny$\pm$0.3} & 77.9{\tiny$\pm$0.3} & 79.7{\tiny$\pm$0.3} & 79.8{\tiny$\pm$0.3} & 82.1{\tiny$\pm$0.3} & 81.5{\tiny$\pm$0.3} & 83.4{\tiny$\pm$0.3} & \textbf{84.4{\tiny$\pm$0.3}} \\
+ & Flowers & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & 99.9{\tiny$\pm$0.0} & 99.9{\tiny$\pm$0.0} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} & \textbf{100.0{\tiny$\pm$0.0}} \\
+ & GTSRB & 90.5{\tiny$\pm$0.4} & 90.2{\tiny$\pm$0.5} & 88.1{\tiny$\pm$0.5} & \textbf{91.2{\tiny$\pm$0.4}} & 91.0{\tiny$\pm$0.4} & 88.1{\tiny$\pm$0.5} & 86.5{\tiny$\pm$0.5} & 87.2{\tiny$\pm$0.5} & 89.6{\tiny$\pm$0.4} & 89.6{\tiny$\pm$0.4} & 90.8{\tiny$\pm$0.4} & \textbf{91.2{\tiny$\pm$0.4}} \\
+ & Omniglot & 98.9{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & 98.5{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & 98.6{\tiny$\pm$0.1} & 98.6{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & \textbf{99.0{\tiny$\pm$0.1}} \\
+ & Pets & 98.3{\tiny$\pm$0.2} & \textbf{98.4{\tiny$\pm$0.2}} & 97.4{\tiny$\pm$0.3} & \textbf{98.4{\tiny$\pm$0.2}} & 98.3{\tiny$\pm$0.2} & 97.9{\tiny$\pm$0.2} & 97.5{\tiny$\pm$0.3} & 97.5{\tiny$\pm$0.3} & 97.7{\tiny$\pm$0.3} & 97.8{\tiny$\pm$0.3} & \textbf{98.4{\tiny$\pm$0.2}} & 98.3{\tiny$\pm$0.2} \\
+ & RESISC45 & 92.2{\tiny$\pm$0.3} & 92.0{\tiny$\pm$0.3} & 89.7{\tiny$\pm$0.4} & \textbf{92.4{\tiny$\pm$0.3}} & 92.3{\tiny$\pm$0.3} & 89.7{\tiny$\pm$0.4} & 89.9{\tiny$\pm$0.3} & 90.0{\tiny$\pm$0.3} & 91.7{\tiny$\pm$0.3} & 91.6{\tiny$\pm$0.3} & \textbf{92.4{\tiny$\pm$0.3}} & \textbf{92.4{\tiny$\pm$0.3}} \\
+ & SVHN & 36.8{\tiny$\pm$0.4} & 35.7{\tiny$\pm$0.4} & 32.1{\tiny$\pm$0.3} & 35.9{\tiny$\pm$0.4} & 35.1{\tiny$\pm$0.4} & 32.1{\tiny$\pm$0.3} & 34.6{\tiny$\pm$0.4} & 34.6{\tiny$\pm$0.3} & 36.0{\tiny$\pm$0.4} & \textbf{36.9{\tiny$\pm$0.4}} & 35.7{\tiny$\pm$0.4} & 35.9{\tiny$\pm$0.4} \\
+\midrule
+CLIP ViT-B/16 & CIFAR-100 & \textbf{94.3{\tiny$\pm$0.3}} & 93.3{\tiny$\pm$0.3} & 92.2{\tiny$\pm$0.3} & 93.9{\tiny$\pm$0.3} & 93.4{\tiny$\pm$0.3} & 92.3{\tiny$\pm$0.3} & 93.0{\tiny$\pm$0.3} & 93.0{\tiny$\pm$0.3} & 93.8{\tiny$\pm$0.3} & 93.8{\tiny$\pm$0.3} & \textbf{94.3{\tiny$\pm$0.3}} & 93.9{\tiny$\pm$0.3} \\
+ & CUB & 97.4{\tiny$\pm$0.2} & \textbf{97.5{\tiny$\pm$0.2}} & 96.0{\tiny$\pm$0.3} & \textbf{97.5{\tiny$\pm$0.2}} & 97.3{\tiny$\pm$0.2} & 96.0{\tiny$\pm$0.3} & 96.5{\tiny$\pm$0.3} & 96.5{\tiny$\pm$0.3} & 96.9{\tiny$\pm$0.2} & 96.9{\tiny$\pm$0.2} & \textbf{97.5{\tiny$\pm$0.2}} & \textbf{97.5{\tiny$\pm$0.2}} \\
+ & DTD & 86.2{\tiny$\pm$0.4} & 85.7{\tiny$\pm$0.4} & 83.6{\tiny$\pm$0.4} & 86.7{\tiny$\pm$0.4} & 86.0{\tiny$\pm$0.4} & 83.6{\tiny$\pm$0.5} & 83.6{\tiny$\pm$0.4} & 83.8{\tiny$\pm$0.4} & 85.7{\tiny$\pm$0.4} & 85.6{\tiny$\pm$0.4} & 86.7{\tiny$\pm$0.4} & \textbf{86.8{\tiny$\pm$0.4}} \\
+ & EuroSAT & 83.3{\tiny$\pm$0.3} & 83.0{\tiny$\pm$0.3} & 78.5{\tiny$\pm$0.3} & \textbf{83.7{\tiny$\pm$0.3}} & 83.0{\tiny$\pm$0.3} & 78.5{\tiny$\pm$0.3} & 79.8{\tiny$\pm$0.3} & 79.9{\tiny$\pm$0.3} & 82.1{\tiny$\pm$0.3} & 81.8{\tiny$\pm$0.3} & 83.0{\tiny$\pm$0.3} & \textbf{83.7{\tiny$\pm$0.3}} \\
+ & Flowers & \textbf{99.5{\tiny$\pm$0.1}} & 99.4{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & \textbf{99.5{\tiny$\pm$0.1}} & 99.4{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & 99.0{\tiny$\pm$0.1} & 99.3{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & \textbf{99.5{\tiny$\pm$0.1}} & \textbf{99.5{\tiny$\pm$0.1}} \\
+ & GTSRB & 95.6{\tiny$\pm$0.3} & 94.5{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.2} & 95.8{\tiny$\pm$0.2} & 95.4{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.2} & 94.0{\tiny$\pm$0.3} & 94.4{\tiny$\pm$0.3} & 95.5{\tiny$\pm$0.3} & 95.8{\tiny$\pm$0.2} & 95.8{\tiny$\pm$0.2} & \textbf{95.9{\tiny$\pm$0.2}} \\
+ & Omniglot & \textbf{99.0{\tiny$\pm$0.1}} & 98.8{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & \textbf{99.0{\tiny$\pm$0.1}} & 98.8{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.5{\tiny$\pm$0.1} & 98.5{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.1} & 98.7{\tiny$\pm$0.1} & 98.9{\tiny$\pm$0.1} & \textbf{99.0{\tiny$\pm$0.1}} \\
+ & Pets & 97.6{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 95.3{\tiny$\pm$0.3} & \textbf{97.7{\tiny$\pm$0.2}} & 97.4{\tiny$\pm$0.2} & 95.6{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 96.6{\tiny$\pm$0.3} & 96.5{\tiny$\pm$0.3} & 97.6{\tiny$\pm$0.2} & \textbf{97.7{\tiny$\pm$0.2}} \\
+ & RESISC45 & 96.4{\tiny$\pm$0.2} & 96.2{\tiny$\pm$0.2} & 95.0{\tiny$\pm$0.3} & 96.4{\tiny$\pm$0.2} & 96.2{\tiny$\pm$0.2} & 95.1{\tiny$\pm$0.3} & 95.0{\tiny$\pm$0.3} & 95.0{\tiny$\pm$0.3} & 95.9{\tiny$\pm$0.2} & 95.8{\tiny$\pm$0.2} & \textbf{96.5{\tiny$\pm$0.2}} & 96.4{\tiny$\pm$0.2} \\
+ & SVHN & 52.2{\tiny$\pm$0.4} & 52.1{\tiny$\pm$0.4} & 47.6{\tiny$\pm$0.4} & \textbf{52.4{\tiny$\pm$0.4}} & 51.7{\tiny$\pm$0.4} & 47.6{\tiny$\pm$0.4} & 49.5{\tiny$\pm$0.4} & 49.5{\tiny$\pm$0.4} & 51.5{\tiny$\pm$0.4} & 51.7{\tiny$\pm$0.4} & 52.1{\tiny$\pm$0.4} & \textbf{52.4{\tiny$\pm$0.4}} \\
+\midrule
+DINO ViT-S/16 & CIFAR-100 & 93.1{\tiny$\pm$0.3} & 92.9{\tiny$\pm$0.3} & 91.1{\tiny$\pm$0.4} & 93.3{\tiny$\pm$0.3} & 93.0{\tiny$\pm$0.3} & 91.3{\tiny$\pm$0.4} & 91.4{\tiny$\pm$0.4} & 91.5{\tiny$\pm$0.4} & 92.6{\tiny$\pm$0.4} & 92.6{\tiny$\pm$0.4} & \textbf{93.6{\tiny$\pm$0.3}} & 93.3{\tiny$\pm$0.3} \\
+ & CUB & 97.0{\tiny$\pm$0.2} & 97.1{\tiny$\pm$0.2} & 95.6{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.2} & 97.0{\tiny$\pm$0.2} & 95.8{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.2} & 96.1{\tiny$\pm$0.2} & 96.6{\tiny$\pm$0.2} & 96.6{\tiny$\pm$0.2} & 97.1{\tiny$\pm$0.2} & \textbf{97.2{\tiny$\pm$0.2}} \\
+ & DTD & 84.4{\tiny$\pm$0.4} & 83.5{\tiny$\pm$0.5} & 81.6{\tiny$\pm$0.5} & 84.4{\tiny$\pm$0.5} & 84.0{\tiny$\pm$0.5} & 81.7{\tiny$\pm$0.5} & 82.1{\tiny$\pm$0.5} & 81.9{\tiny$\pm$0.5} & 84.0{\tiny$\pm$0.4} & 83.9{\tiny$\pm$0.4} & \textbf{84.6{\tiny$\pm$0.5}} & 84.4{\tiny$\pm$0.5} \\
+ & EuroSAT & 89.7{\tiny$\pm$0.2} & 89.6{\tiny$\pm$0.2} & 85.2{\tiny$\pm$0.3} & \textbf{90.0{\tiny$\pm$0.2}} & 89.6{\tiny$\pm$0.2} & 85.2{\tiny$\pm$0.3} & 86.7{\tiny$\pm$0.3} & 86.8{\tiny$\pm$0.3} & 88.7{\tiny$\pm$0.3} & 88.3{\tiny$\pm$0.3} & 89.6{\tiny$\pm$0.2} & \textbf{90.0{\tiny$\pm$0.2}} \\
+ & Flowers & 99.1{\tiny$\pm$0.1} & 99.1{\tiny$\pm$0.1} & 98.5{\tiny$\pm$0.1} & \textbf{99.2{\tiny$\pm$0.1}} & \textbf{99.2{\tiny$\pm$0.1}} & 98.6{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.1} & 98.8{\tiny$\pm$0.1} & \textbf{99.2{\tiny$\pm$0.1}} & \textbf{99.2{\tiny$\pm$0.1}} \\
+ & GTSRB & 93.6{\tiny$\pm$0.4} & 93.1{\tiny$\pm$0.4} & 92.4{\tiny$\pm$0.4} & \textbf{94.0{\tiny$\pm$0.4}} & 93.8{\tiny$\pm$0.4} & 92.4{\tiny$\pm$0.4} & 90.6{\tiny$\pm$0.5} & 91.6{\tiny$\pm$0.4} & 93.2{\tiny$\pm$0.4} & 93.3{\tiny$\pm$0.4} & 93.7{\tiny$\pm$0.4} & \textbf{94.0{\tiny$\pm$0.4}} \\
+ & Omniglot & 98.9{\tiny$\pm$0.1} & \textbf{99.0{\tiny$\pm$0.1}} & 98.2{\tiny$\pm$0.2} & \textbf{99.0{\tiny$\pm$0.1}} & 98.9{\tiny$\pm$0.1} & 98.4{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & 98.3{\tiny$\pm$0.1} & 98.6{\tiny$\pm$0.1} & 98.5{\tiny$\pm$0.1} & \textbf{99.0{\tiny$\pm$0.1}} & 98.9{\tiny$\pm$0.1} \\
+ & Pets & \textbf{97.8{\tiny$\pm$0.2}} & \textbf{97.8{\tiny$\pm$0.2}} & 96.7{\tiny$\pm$0.3} & \textbf{97.8{\tiny$\pm$0.2}} & 97.7{\tiny$\pm$0.2} & 97.3{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 96.9{\tiny$\pm$0.3} & 97.0{\tiny$\pm$0.3} & \textbf{97.8{\tiny$\pm$0.2}} & 97.5{\tiny$\pm$0.2} \\
+ & RESISC45 & 93.2{\tiny$\pm$0.3} & 93.0{\tiny$\pm$0.3} & 90.8{\tiny$\pm$0.3} & 93.3{\tiny$\pm$0.3} & 93.3{\tiny$\pm$0.3} & 90.8{\tiny$\pm$0.3} & 91.0{\tiny$\pm$0.3} & 91.1{\tiny$\pm$0.3} & 92.8{\tiny$\pm$0.3} & 92.8{\tiny$\pm$0.3} & \textbf{93.4{\tiny$\pm$0.3}} & 93.3{\tiny$\pm$0.3} \\
+ & SVHN & 45.3{\tiny$\pm$0.4} & 44.0{\tiny$\pm$0.4} & 38.2{\tiny$\pm$0.4} & 44.2{\tiny$\pm$0.4} & 43.1{\tiny$\pm$0.4} & 38.2{\tiny$\pm$0.4} & 42.4{\tiny$\pm$0.4} & 42.4{\tiny$\pm$0.4} & 44.5{\tiny$\pm$0.4} & \textbf{45.5{\tiny$\pm$0.4}} & 44.0{\tiny$\pm$0.4} & 44.3{\tiny$\pm$0.4} \\
+\midrule
+ViT-S/16 (IN-21k) & CIFAR-100 & \textbf{95.5{\tiny$\pm$0.3}} & 95.0{\tiny$\pm$0.3} & 94.1{\tiny$\pm$0.3} & 95.4{\tiny$\pm$0.3} & 95.0{\tiny$\pm$0.3} & 94.2{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 94.6{\tiny$\pm$0.3} & 95.2{\tiny$\pm$0.3} & 95.2{\tiny$\pm$0.3} & \textbf{95.5{\tiny$\pm$0.3}} & 95.4{\tiny$\pm$0.3} \\
+ & CUB & \textbf{98.6{\tiny$\pm$0.2}} & 98.5{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & 98.4{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.2{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 98.3{\tiny$\pm$0.2} & 98.5{\tiny$\pm$0.2} & \textbf{98.6{\tiny$\pm$0.2}} \\
+ & DTD & 85.3{\tiny$\pm$0.4} & 84.2{\tiny$\pm$0.4} & 83.2{\tiny$\pm$0.5} & 85.0{\tiny$\pm$0.4} & 84.7{\tiny$\pm$0.4} & 83.2{\tiny$\pm$0.5} & 83.3{\tiny$\pm$0.4} & 83.4{\tiny$\pm$0.4} & 85.0{\tiny$\pm$0.4} & 84.9{\tiny$\pm$0.4} & \textbf{85.6{\tiny$\pm$0.4}} & 85.0{\tiny$\pm$0.4} \\
+ & EuroSAT & 84.4{\tiny$\pm$0.3} & 84.3{\tiny$\pm$0.3} & 78.7{\tiny$\pm$0.3} & 85.0{\tiny$\pm$0.3} & 84.3{\tiny$\pm$0.3} & 78.7{\tiny$\pm$0.3} & 80.9{\tiny$\pm$0.3} & 80.9{\tiny$\pm$0.3} & 83.5{\tiny$\pm$0.3} & 83.0{\tiny$\pm$0.3} & 84.3{\tiny$\pm$0.3} & \textbf{85.1{\tiny$\pm$0.3}} \\
+ & Flowers & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} & \textbf{99.9{\tiny$\pm$0.0}} \\
+ & GTSRB & 89.5{\tiny$\pm$0.4} & 88.7{\tiny$\pm$0.5} & 86.8{\tiny$\pm$0.5} & 90.0{\tiny$\pm$0.4} & 89.7{\tiny$\pm$0.4} & 86.8{\tiny$\pm$0.5} & 84.9{\tiny$\pm$0.5} & 85.8{\tiny$\pm$0.5} & 88.7{\tiny$\pm$0.4} & 88.7{\tiny$\pm$0.5} & 89.6{\tiny$\pm$0.5} & \textbf{90.1{\tiny$\pm$0.4}} \\
+ & Omniglot & 98.4{\tiny$\pm$0.1} & \textbf{98.5{\tiny$\pm$0.1}} & 97.6{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.1}} & 98.4{\tiny$\pm$0.1} & 97.8{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & 98.1{\tiny$\pm$0.2} & \textbf{98.5{\tiny$\pm$0.1}} & \textbf{98.5{\tiny$\pm$0.1}} \\
+ & Pets & 97.7{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 96.6{\tiny$\pm$0.3} & \textbf{97.8{\tiny$\pm$0.2}} & 97.7{\tiny$\pm$0.2} & 96.9{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & 97.7{\tiny$\pm$0.2} & \textbf{97.8{\tiny$\pm$0.2}} \\
+ & RESISC45 & 91.4{\tiny$\pm$0.3} & 91.2{\tiny$\pm$0.3} & 88.6{\tiny$\pm$0.4} & 91.6{\tiny$\pm$0.3} & 91.5{\tiny$\pm$0.3} & 88.8{\tiny$\pm$0.4} & 88.9{\tiny$\pm$0.3} & 89.0{\tiny$\pm$0.3} & 90.8{\tiny$\pm$0.3} & 90.8{\tiny$\pm$0.3} & \textbf{91.7{\tiny$\pm$0.3}} & \textbf{91.7{\tiny$\pm$0.3}} \\
+ & SVHN & 35.3{\tiny$\pm$0.3} & 34.3{\tiny$\pm$0.3} & 30.8{\tiny$\pm$0.3} & 34.5{\tiny$\pm$0.4} & 33.8{\tiny$\pm$0.4} & 30.8{\tiny$\pm$0.3} & 32.9{\tiny$\pm$0.3} & 32.8{\tiny$\pm$0.3} & 34.4{\tiny$\pm$0.3} & \textbf{35.4{\tiny$\pm$0.3}} & 34.3{\tiny$\pm$0.3} & 34.5{\tiny$\pm$0.4} \\
+\midrule
+ResNet-50 (IN-1k) & CIFAR-100 & 89.2{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.4} & 86.5{\tiny$\pm$0.4} & 88.7{\tiny$\pm$0.4} & 87.6{\tiny$\pm$0.4} & 86.6{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 88.8{\tiny$\pm$0.4} & 88.8{\tiny$\pm$0.4} & \textbf{89.4{\tiny$\pm$0.4}} & 88.7{\tiny$\pm$0.4} \\
+ & CUB & 93.7{\tiny$\pm$0.3} & 93.5{\tiny$\pm$0.3} & 90.0{\tiny$\pm$0.4} & \textbf{93.9{\tiny$\pm$0.3}} & 93.3{\tiny$\pm$0.3} & 90.1{\tiny$\pm$0.4} & 91.5{\tiny$\pm$0.4} & 91.5{\tiny$\pm$0.4} & 92.8{\tiny$\pm$0.4} & 92.8{\tiny$\pm$0.4} & \textbf{93.9{\tiny$\pm$0.3}} & 93.8{\tiny$\pm$0.3} \\
+ & DTD & 80.2{\tiny$\pm$0.5} & 78.0{\tiny$\pm$0.5} & 78.3{\tiny$\pm$0.5} & 79.8{\tiny$\pm$0.5} & 79.0{\tiny$\pm$0.5} & 78.3{\tiny$\pm$0.5} & 78.4{\tiny$\pm$0.5} & 78.5{\tiny$\pm$0.5} & 80.2{\tiny$\pm$0.5} & 80.0{\tiny$\pm$0.5} & \textbf{80.5{\tiny$\pm$0.5}} & 79.9{\tiny$\pm$0.5} \\
+ & EuroSAT & 80.8{\tiny$\pm$0.3} & 80.1{\tiny$\pm$0.3} & 75.1{\tiny$\pm$0.3} & 81.0{\tiny$\pm$0.3} & 80.4{\tiny$\pm$0.3} & 75.1{\tiny$\pm$0.3} & 77.6{\tiny$\pm$0.3} & 77.7{\tiny$\pm$0.3} & 80.1{\tiny$\pm$0.3} & 80.0{\tiny$\pm$0.3} & 80.1{\tiny$\pm$0.3} & \textbf{81.2{\tiny$\pm$0.3}} \\
+ & Flowers & 97.1{\tiny$\pm$0.2} & 96.8{\tiny$\pm$0.2} & 95.5{\tiny$\pm$0.2} & \textbf{97.4{\tiny$\pm$0.2}} & 97.1{\tiny$\pm$0.2} & 95.6{\tiny$\pm$0.2} & 95.5{\tiny$\pm$0.2} & 95.5{\tiny$\pm$0.2} & 96.5{\tiny$\pm$0.2} & 96.5{\tiny$\pm$0.2} & \textbf{97.4{\tiny$\pm$0.2}} & \textbf{97.4{\tiny$\pm$0.2}} \\
+ & GTSRB & 93.4{\tiny$\pm$0.4} & 92.3{\tiny$\pm$0.4} & 91.9{\tiny$\pm$0.4} & \textbf{93.7{\tiny$\pm$0.3}} & 93.2{\tiny$\pm$0.4} & 91.9{\tiny$\pm$0.4} & 90.4{\tiny$\pm$0.4} & 90.7{\tiny$\pm$0.4} & 92.9{\tiny$\pm$0.4} & 93.0{\tiny$\pm$0.4} & 93.4{\tiny$\pm$0.4} & \textbf{93.7{\tiny$\pm$0.3}} \\
+ & Omniglot & 97.6{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 96.1{\tiny$\pm$0.2} & 97.7{\tiny$\pm$0.2} & 97.6{\tiny$\pm$0.2} & 96.1{\tiny$\pm$0.2} & 96.5{\tiny$\pm$0.2} & 96.5{\tiny$\pm$0.2} & 97.2{\tiny$\pm$0.2} & 97.2{\tiny$\pm$0.2} & \textbf{97.8{\tiny$\pm$0.2}} & 97.7{\tiny$\pm$0.2} \\
+ & Pets & \textbf{97.2{\tiny$\pm$0.3}} & 96.8{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} & 96.8{\tiny$\pm$0.3} & 96.0{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.3} & 96.3{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 96.7{\tiny$\pm$0.3} & 96.9{\tiny$\pm$0.3} & 97.1{\tiny$\pm$0.3} \\
+ & RESISC45 & 88.2{\tiny$\pm$0.4} & 87.1{\tiny$\pm$0.4} & 85.2{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & 87.7{\tiny$\pm$0.4} & 85.2{\tiny$\pm$0.4} & 85.9{\tiny$\pm$0.4} & 85.9{\tiny$\pm$0.4} & 88.0{\tiny$\pm$0.4} & 87.9{\tiny$\pm$0.4} & \textbf{88.3{\tiny$\pm$0.4}} & \textbf{88.3{\tiny$\pm$0.4}} \\
+ & SVHN & \textbf{40.4{\tiny$\pm$0.4}} & 39.2{\tiny$\pm$0.4} & 36.7{\tiny$\pm$0.4} & 39.8{\tiny$\pm$0.4} & 39.4{\tiny$\pm$0.4} & 36.7{\tiny$\pm$0.4} & 38.3{\tiny$\pm$0.4} & 38.3{\tiny$\pm$0.4} & 40.2{\tiny$\pm$0.4} & \textbf{40.4{\tiny$\pm$0.4}} & 39.2{\tiny$\pm$0.4} & 39.8{\tiny$\pm$0.4} \\
+\bottomrule
+\end{tabular}
+\end{table*}

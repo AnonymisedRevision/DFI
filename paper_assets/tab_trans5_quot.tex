@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Transductive 5-shot accuracy (\%), quotient features, mean over five frozen encoders (1000 episodes each). Bold: best; average ranks of the cell means, ties at one decimal averaged.}
+\label{tab:trans5quot}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+Dataset & Soft-km & PT-MAP & LP & BD-CSPN & LapShot & TIM-GD & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+CIFAR-100 & 95.6 & 96.0 & 94.7 & 95.0 & 95.4 & 96.2 & \textbf{96.5} & 96.4 \\
+CUB & 98.0 & 98.4 & 97.5 & 97.7 & 97.9 & 98.4 & 98.4 & \textbf{98.5} \\
+DTD & 88.8 & 89.3 & 87.6 & 87.7 & 88.4 & 89.8 & \textbf{90.3} & 90.1 \\
+EuroSAT & 88.6 & 88.7 & 86.2 & 87.0 & 87.9 & 89.8 & 89.3 & \textbf{90.9} \\
+Flowers & 99.6 & 99.7 & 99.5 & 99.5 & 99.6 & \textbf{99.8} & \textbf{99.8} & \textbf{99.8} \\
+GTSRB & 94.0 & 95.0 & 93.8 & 94.0 & 94.3 & 95.9 & \textbf{96.0} & \textbf{96.0} \\
+Omniglot & 99.1 & 99.4 & 99.0 & 99.0 & 99.1 & \textbf{99.5} & 99.4 & \textbf{99.5} \\
+Pets & 98.3 & 98.4 & 97.9 & 98.1 & 98.1 & \textbf{98.7} & 98.5 & \textbf{98.7} \\
+RESISC45 & 95.1 & 95.9 & 94.4 & 94.1 & 94.9 & 96.1 & \textbf{96.4} & 96.3 \\
+SVHN & 44.0 & 44.3 & 39.3 & 42.5 & 42.0 & 43.2 & \textbf{44.8} & 43.9 \\
+\midrule
+Average & 90.1 & 90.5 & 89.0 & 89.5 & 89.8 & 90.7 & 90.9 & \textbf{91.0} \\
+Avg.\ rank & 5.13 & 3.71 & 7.54 & 6.89 & 5.92 & 2.83 & 2.16 & \textbf{1.82} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

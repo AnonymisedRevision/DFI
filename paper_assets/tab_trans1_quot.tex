@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Transductive 1-shot accuracy (\%), quotient features, mean over five frozen encoders. With one support per class the Maslov mean is the identity: DFI-D coincides with TIM-GD and DFI-G has one component per class, so only the propagation head DFI-P dequantises.}
+\label{tab:trans1quot}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccc}
+\toprule
+Dataset & Soft-km & PT-MAP & LP & BD-CSPN & LapShot & TIM-GD & DFI-P & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+CIFAR-100 & 94.2 & 94.6 & 90.9 & 89.8 & 92.4 & 93.1 & 90.5 & \textbf{94.8} & 93.1 \\
+CUB & 97.3 & 97.6 & 95.4 & 95.0 & 96.3 & 97.1 & 95.3 & \textbf{97.7} & 97.1 \\
+DTD & 82.9 & 82.9 & 77.5 & 75.2 & 79.2 & 80.4 & 76.8 & \textbf{83.6} & 80.4 \\
+EuroSAT & 80.0 & 79.4 & 73.4 & 70.0 & 76.0 & 73.6 & 73.4 & \textbf{80.5} & 73.6 \\
+Flowers & 99.4 & 99.5 & 98.8 & 98.4 & 99.0 & 99.3 & 98.7 & \textbf{99.6} & 99.3 \\
+GTSRB & 87.4 & \textbf{88.6} & 84.6 & 84.4 & 86.0 & 87.9 & 84.5 & \textbf{88.6} & 87.9 \\
+Omniglot & 98.8 & \textbf{99.2} & 97.9 & 97.8 & 98.6 & 98.9 & 97.9 & \textbf{99.2} & 98.9 \\
+Pets & 97.6 & 97.8 & 96.1 & 96.0 & 96.9 & 97.7 & 96.0 & \textbf{98.0} & 97.7 \\
+RESISC45 & 92.8 & \textbf{93.3} & 88.4 & 86.0 & 90.1 & 91.1 & 88.4 & \textbf{93.3} & 91.1 \\
+SVHN & 33.4 & \textbf{33.5} & 30.8 & 31.0 & 30.4 & 31.9 & 30.8 & \textbf{33.5} & 31.9 \\
+\midrule
+Average & 86.4 & 86.6 & 83.4 & 82.4 & 84.5 & 85.1 & 83.2 & \textbf{86.9} & 85.1 \\
+Avg.\ rank & 3.60 & 2.23 & 7.32 & 8.09 & 5.95 & 4.13 & 7.95 & \textbf{1.60} & 4.13 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

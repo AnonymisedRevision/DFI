@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Class-imbalanced transduction: query proportions drawn from a Dirichlet(2) distribution~\cite{veilleux2021realistic}, every method calibrated on base episodes with the same imbalance; mean over DINOv2 and CLIP and the ten benchmarks (5 shots: Omniglot excluded, too few images per character). DFI-G Dir.: Dirichlet mass prior (Algorithm~\ref{alg:dfig}); DFI-G free: uniform prior.}
+\label{tab:imb}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{1 shot} & \multicolumn{2}{c}{5 shots} \\
+Method & balanced & Dirichlet(2) & balanced & Dirichlet(2) \\
+\midrule
+PT-MAP & 80.5 & 69.7 & 83.9 & 76.7 \\
+LP & 79.2 & 77.2 & 85.1 & 84.1 \\
+TIM-GD & 80.9 & 65.8 & 87.1 & 71.2 \\
+$\alpha$-TIM & -- & 76.8 & -- & 86.5 \\
+PADDLE & -- & 76.1 & -- & 81.6 \\
+DFI-P & 79.1 & 77.1 & 85.0 & 84.0 \\
+\textbf{DFI-G} & 80.5 & 68.4 & 86.0 & 77.4 \\
+DFI-G free & -- & 76.1 & -- & 83.7 \\
+\textbf{DFI-G Dir.} & -- & 77.1 & -- & 84.1 \\
+\textbf{DFI-D} & 80.9 & 65.8 & 87.2 & 70.6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

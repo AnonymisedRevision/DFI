@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Compound concepts, 5 shots, mean over DINOv2 and CLIP. A class is a union of $B$ random fine classes ($\cup_B$, $B\in\{2,3\}$, on CIFAR-100, DTD, GTSRB and RESISC45) or a natural compound; every method is calibrated on base compound classes. Bottom: topology shift, with every hyper-parameter calibrated on tasks of the fine classes inside the base compounds (tested on all compound protocols), and tasks of fine novel classes calibrated either way. Per-protocol results in the supplement.}
+\label{tab:compound5}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccc}
+\toprule
+Protocol & NCC (Eucl.) & 1-NN & LR & Parzen & \textbf{DFI-I} & \textbf{DFI-L} & PT-MAP & LP & TIM-GD & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+CIFAR-100 superclasses & 77.0 & 74.9 & 78.4 & 77.9 & 78.2 & 78.6 & 80.9 & 80.8 & 83.0 & 82.5 & \textbf{83.5} \\
+Omniglot alphabets & 64.4 & 62.1 & \textbf{67.4} & 62.7 & 64.9 & 67.3 & 62.6 & 66.0 & 66.3 & 65.9 & 66.8 \\
+Office-Home & 89.7 & 88.4 & 91.3 & 90.5 & 90.6 & 91.5 & 92.8 & 90.8 & 94.6 & 93.9 & \textbf{94.9} \\
+\midrule
+Average, random unions & 63.3 & 69.3 & 69.0 & 69.6 & 69.7 & 70.2 & 59.5 & 72.2 & 67.2 & 72.3 & \textbf{72.4} \\
+Average, natural compounds & 77.0 & 75.1 & 79.1 & 77.0 & 77.9 & 79.1 & 78.8 & 79.2 & 81.3 & 80.8 & \textbf{81.7} \\
+Average, all & 67.0 & 70.9 & 71.7 & 71.6 & 71.9 & 72.6 & 64.7 & 74.1 & 71.0 & 74.6 & \textbf{74.9} \\
+\midrule
+All, calibrated on fine classes & 67.0 & 70.9 & 71.5 & 70.7 & 70.2 & 71.7 & 64.4 & 72.8 & 71.0 & \textbf{73.0} & 72.1 \\
+Fine novel classes, cal.\ on fine & 89.6 & 88.4 & 91.4 & 89.7 & 90.3 & 91.3 & 91.4 & 91.6 & 93.8 & 93.2 & \textbf{94.0} \\
+Fine novel classes, cal.\ on compounds & 89.6 & 88.4 & 91.3 & 89.4 & 89.6 & 90.8 & 90.8 & 91.1 & \textbf{93.6} & 92.5 & 93.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

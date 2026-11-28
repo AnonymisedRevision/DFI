@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{What each DFI head adds, 5 shots: mean accuracy differences (points) over dataset--encoder cells (raw, quotient: 50 each; compound: 22 protocol--encoder cells), with significant per-cell wins/losses (paired Wilcoxon, $p<0.05$). $T{=}\infty$ $-$ ext.: the head's own valuation member against the head it extends (parametrisation). cal., safe: logic selected on base classes by argmax and by safe paired selection (Proposition~\ref{prop:safe}), against $T{=}\infty$ (dequantisation). fixed $T$: the grid point best on average over the cells; oracle: the best grid point of each cell. $N_{\mathrm{eff}}/K$: effective fraction of exemplars at the calibrated logic (1 at the valuation end).}
+\label{tab:decomp}
+\setlength{\tabcolsep}{3.5pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+Head & Feat. & Extended head & $T{=}\infty$ $-$ ext. & cal.\ $-$ $T{=}\infty$ & safe $-$ $T{=}\infty$ & fixed $T$ $-$ $T{=}\infty$ & oracle $-$ $T{=}\infty$ & $N_{\mathrm{eff}}/K$ \\
+\midrule
+DFI-I & raw & NCC (Eucl.) 84.0 & +0.00 (0/0) & +0.44 (30/1) & +0.25 (11/0) & +0.42 & +0.52 & 0.90 \\
+DFI-L & raw & LR 86.0 & +0.02 (4/5) & -0.01 (0/1) & +0.00 (0/0) & +0.00 & +0.02 & 0.94 \\
+DFI-G & raw & PT-MAP 84.9 & -0.16 (8/23) & +1.67 (38/1) & +1.00 (26/0) & +1.43 & +1.79 & 0.72 \\
+DFI-D & raw & TIM-GD 87.5 & +0.18 (33/3) & -0.02 (0/4) & +0.00 (0/0) & -0.07 & +0.03 & 0.96 \\
+\midrule
+DFI-I & quot & NCC (Eucl.) 87.8 & -0.00 (0/0) & +0.43 (27/0) & +0.12 (6/0) & +0.51 & +0.56 & 0.96 \\
+DFI-L & quot & LR 88.3 & +0.03 (7/1) & -0.01 (0/1) & +0.00 (0/0) & -0.00 & +0.03 & 0.95 \\
+DFI-G & quot & PT-MAP 90.5 & +0.27 (34/3) & +0.13 (18/4) & +0.13 (13/0) & +0.22 & +0.32 & 0.89 \\
+DFI-D & quot & TIM-GD 90.7 & +0.25 (27/0) & +0.02 (4/0) & -0.00 (0/0) & +0.10 & +0.13 & 0.97 \\
+\midrule
+DFI-I & cmp. & NCC (Eucl.) 67.0 & -0.00 (0/0) & +4.89 (21/0) & +2.80 (13/0) & +4.59 & +4.97 & 0.57 \\
+DFI-L & cmp. & LR 71.7 & -0.03 (4/10) & +0.97 (13/0) & +0.16 (3/0) & +0.50 & +1.05 & 0.60 \\
+DFI-G & cmp. & PT-MAP 64.7 & -0.25 (7/8) & +10.14 (22/0) & +6.25 (16/0) & +9.60 & +10.15 & 0.46 \\
+DFI-D & cmp. & TIM-GD 71.0 & +0.29 (16/0) & +3.63 (18/0) & +1.82 (11/0) & +3.31 & +3.67 & 0.45 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

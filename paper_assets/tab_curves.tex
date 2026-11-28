@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Curves from mean to max at equal calibration budget (ten grid points each), inductive, 5 shots: calibrated / oracle accuracy averaged over cells. All second-order except Parzen; at $T{=}\infty$ and $T{=}0$ the three second-order curves coincide (Euclidean NCC and 1-NN).}
+\label{tab:curves}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccccc}
+\toprule
+Features & Parzen (1st order) & self-norm.~(A5$'$ fails) & \textbf{Maslov} (DFI-I) & OWA (A4 fails) & Boltzmann (A2 fails) \\
+\midrule
+raw & 83.9 / 83.9 & 84.2 / 84.3 & 84.4 / 84.5 & 84.5 / 84.6 & 84.3 / 84.4 \\
+quot & 87.7 / 87.8 & 88.2 / 88.2 & 88.2 / 88.3 & 88.0 / 88.0 & 88.1 / 88.1 \\
+compound & 71.6 / 71.8 & 71.7 / 71.8 & 71.9 / 72.0 & 71.9 / 71.9 & 71.6 / 71.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

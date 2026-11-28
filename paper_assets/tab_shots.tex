@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Shots and ways, raw features, DINOv2 and CLIP, mean over the benchmarks with enough classes and images (cells). $N_{\mathrm{eff}}/K$ at the calibrated logic; best baseline among PT-MAP, LP and TIM-GD.}
+\label{tab:shots}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{rrrcccccccc}
+\toprule
+$N$ & $K$ & cells & DFI-I $-$ NCC & $N_{\mathrm{eff}}/K$ & DFI-G $-$ PT-MAP & $N_{\mathrm{eff}}/K$ & DFI-D $-$ TIM & best baseline & best DFI $-$ best \\
+\midrule
+5 & 1 & 20 & +0.00 & 1.00 & +0.02 & 1.00 & +0.00 & TIM-GD 80.9 & +0.00 \\
+5 & 2 & 20 & +0.28 & 0.96 & +0.82 & 0.83 & +0.17 & TIM-GD 84.7 & +0.17 \\
+5 & 3 & 20 & +0.42 & 0.94 & +1.39 & 0.78 & +0.16 & TIM-GD 86.4 & +0.16 \\
+5 & 5 & 20 & +0.58 & 0.86 & +1.95 & 0.72 & +0.08 & TIM-GD 88.2 & +0.08 \\
+5 & 10 & 20 & +0.92 & 0.82 & +2.56 & 0.54 & +0.06 & TIM-GD 90.1 & +0.06 \\
+5 & 20 & 18 & +1.45 & 0.65 & +2.69 & 0.46 & +0.04 & TIM-GD 90.7 & +0.04 \\
+10 & 5 & 16 & +0.60 & 0.91 & +1.69 & 0.78 & +0.13 & TIM-GD 92.6 & +0.13 \\
+20 & 5 & 14 & +0.94 & 0.92 & +2.66 & 0.74 & +0.25 & TIM-GD 87.6 & +0.25 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

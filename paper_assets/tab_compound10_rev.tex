@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Compound concepts, 10 shots, mean over DINOv2 and CLIP. A class is a union of $B$ random fine classes ($\cup_B$, $B\in\{2,3\}$, on CIFAR-100, DTD, GTSRB and RESISC45) or a natural compound; every method is calibrated on base compound classes.}
+\label{tab:compound10}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccc}
+\toprule
+Protocol & NCC (Eucl.) & 1-NN & LR & Parzen & \textbf{DFI-I} & \textbf{DFI-L} & PT-MAP & LP & TIM-GD & \textbf{DFI-G} & \textbf{DFI-D} \\
+\midrule
+CIFAR-100 $\cup_2$ & 78.3 & 83.5 & 85.3 & 84.6 & 84.6 & 85.4 & 75.9 & 86.0 & 85.6 & 86.6 & \textbf{87.5} \\
+CIFAR-100 $\cup_3$ & 73.5 & 80.9 & 81.0 & 81.6 & 81.7 & 82.1 & 71.1 & 83.2 & 80.0 & 83.9 & \textbf{84.4} \\
+DTD $\cup_2$ & 77.8 & 81.8 & 83.2 & 82.9 & 83.0 & 84.0 & 76.9 & 84.9 & 83.8 & 85.4 & \textbf{85.9} \\
+DTD $\cup_3$ & 64.4 & 70.2 & 69.9 & 71.0 & 71.0 & 71.9 & 62.9 & \textbf{73.1} & 67.2 & 72.7 & 73.0 \\
+GTSRB $\cup_2$ & 67.8 & 75.9 & \textbf{79.9} & 76.3 & 76.4 & 79.8 & 62.7 & 79.0 & 74.8 & 78.5 & 79.2 \\
+GTSRB $\cup_3$ & 57.8 & 68.9 & 70.9 & 69.5 & 69.5 & 70.9 & 52.2 & \textbf{71.2} & 63.8 & 70.5 & 70.9 \\
+RESISC45 $\cup_2$ & 73.4 & 83.8 & 83.9 & 84.4 & 84.5 & 85.9 & 68.0 & 87.0 & 81.5 & 87.4 & \textbf{87.8} \\
+RESISC45 $\cup_3$ & 60.3 & 75.4 & 73.3 & 75.9 & 75.9 & 76.9 & 53.8 & 78.6 & 66.9 & \textbf{78.7} & 78.3 \\
+CIFAR-100 superclasses & 82.6 & 79.9 & 84.6 & 83.4 & 83.6 & 84.6 & 83.7 & 84.4 & 86.4 & 85.5 & \textbf{86.8} \\
+Omniglot alphabets & 68.7 & 67.9 & \textbf{74.4} & 68.8 & 70.2 & 74.0 & 66.5 & 71.8 & 71.7 & 70.8 & 72.2 \\
+Office-Home & 92.1 & 91.0 & 93.7 & 93.0 & 93.0 & 93.8 & 93.6 & 92.5 & 95.9 & 95.0 & \textbf{96.0} \\
+\midrule
+Average, random unions & 69.2 & 77.5 & 78.4 & 78.3 & 78.3 & 79.6 & 65.4 & 80.4 & 75.4 & 80.5 & \textbf{80.9} \\
+Average, natural compounds & 81.1 & 79.6 & 84.2 & 81.7 & 82.3 & 84.1 & 81.3 & 82.9 & 84.7 & 83.8 & \textbf{85.0} \\
+Average, all & 72.4 & 78.1 & 80.0 & 79.2 & 79.4 & 80.8 & 69.7 & 81.1 & 78.0 & 81.4 & \textbf{82.0} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Inductive 5-shot accuracy (\%), raw features, mean over five frozen encoders. NCC (Eucl.) is DFI-I at $T{=}\infty$; Parzen is the first-order rule~\eqref{eq:evidence} of the main paper.}
+\label{tab:ind5raw}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccccc}
+\toprule
+Dataset & NCC (cos) & NCC (Eucl.) & 1-NN & LR & DSN & IMP & F$k$NN & Parzen & \textbf{DFI-I} & \textbf{DFI-L} \\
+\midrule
+CIFAR-100 & 91.3 & 91.3 & 89.1 & 91.9 & 91.2 & 89.2 & 89.6 & 90.9 & 91.5 & \textbf{92.0} \\
+CUB & 96.0 & 96.1 & 94.7 & 96.3 & 96.0 & 95.0 & 94.9 & 95.6 & 96.1 & \textbf{96.4} \\
+DTD & 84.6 & 84.3 & 82.3 & \textbf{85.3} & 84.7 & 82.4 & 82.4 & 84.2 & 85.0 & \textbf{85.3} \\
+EuroSAT & 77.1 & 77.3 & 74.5 & 82.3 & 79.8 & 74.9 & 75.0 & 77.1 & 77.8 & \textbf{82.4} \\
+Flowers & 98.0 & 98.3 & 97.5 & \textbf{98.5} & 98.4 & 97.8 & 97.4 & 97.8 & 98.3 & \textbf{98.5} \\
+GTSRB & 81.9 & 82.4 & 83.4 & \textbf{87.3} & 86.0 & 83.4 & 81.4 & 83.9 & 84.1 & \textbf{87.3} \\
+Omniglot & 93.0 & 93.6 & 93.1 & \textbf{95.8} & 94.8 & 93.2 & 92.4 & 93.4 & 93.9 & \textbf{95.8} \\
+Pets & 96.9 & 96.8 & 95.2 & \textbf{97.1} & 96.6 & 95.7 & 95.7 & 96.3 & 96.7 & \textbf{97.1} \\
+RESISC45 & 88.5 & 88.9 & 86.7 & \textbf{90.3} & 89.6 & 87.0 & 86.6 & 88.2 & 89.1 & \textbf{90.3} \\
+SVHN & 31.0 & 31.0 & 30.1 & \textbf{34.7} & 32.3 & 30.2 & 30.3 & 31.5 & 31.7 & \textbf{34.7} \\
+\midrule
+Average & 83.8 & 84.0 & 82.7 & \textbf{86.0} & 85.0 & 82.9 & 82.6 & 83.9 & 84.4 & \textbf{86.0} \\
+Avg.\ rank & 5.90 & 5.42 & 9.08 & 1.87 & 3.87 & 8.00 & 8.91 & 6.27 & 3.89 & \textbf{1.79} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

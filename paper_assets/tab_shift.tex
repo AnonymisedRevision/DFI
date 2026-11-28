@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Topology shift, 5 shots, mean over the 22 compound protocol--encoder cells. Left: tested on compound novel classes with every hyper-parameter calibrated on compound base classes (cal.\ cmp., the protocol of Table~\ref{tab:compound5} of the main paper) or on ordinary tasks built from the fine classes inside the base compounds (cal.\ fine), which do not reveal the compound structure. Right: the reverse, tested on tasks of fine novel classes.}
+\label{tab:shift}
+\setlength{\tabcolsep}{2.5pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccc|cc}
+\toprule
+ & \multicolumn{4}{c|}{test: compound} & \multicolumn{2}{c}{test: fine} \\
+Method & $T{=}\infty$ & cal.\ cmp. & cal.\ fine & oracle & cal.\ fine & cal.\ cmp. \\
+\midrule
+\textbf{DFI-I} & 67.0 & 71.9 & 70.2 & 72.0 & 90.3 & 89.6 \\
+\textbf{DFI-L} & 71.7 & 72.6 & 71.7 & 72.7 & 91.3 & 90.8 \\
+\textbf{DFI-G} & 64.5 & 74.6 & 73.0 & 74.6 & 93.2 & 92.5 \\
+\textbf{DFI-D} & 71.3 & 74.9 & 72.1 & 75.0 & 94.0 & 93.2 \\
+LP & -- & 74.1 & 72.8 & 74.1 & 91.6 & 91.1 \\
+TIM-GD & -- & 71.0 & 71.0 & 71.1 & 93.8 & 93.6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

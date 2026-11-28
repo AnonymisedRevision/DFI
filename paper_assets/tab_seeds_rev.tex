@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Robustness to the class split, 5 shots, DINOv2 and CLIP: accuracy averaged over the ten benchmarks, mean $\pm$ standard deviation over class-disjoint splits (top), and paired differences per split with a hierarchical bootstrap over benchmarks and (encoder, split) units and a region of practical equivalence of $\pm0.5$ points (bottom).}
+\label{tab:seeds}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccccccccc}
+\toprule
+Feat. & splits & NCC (Eucl.) & 1-NN & LR & Parzen & \textbf{DFI-I} & PT-MAP & LP & TIM-GD & \textbf{DFI-G} & DFI-P \\
+\midrule
+raw & 10 & 84.9{\tiny$\pm$0.5} & 83.9{\tiny$\pm$0.4} & 86.9{\tiny$\pm$0.4} & 85.0{\tiny$\pm$0.4} & 85.4{\tiny$\pm$0.4} & 85.4{\tiny$\pm$0.6} & 86.3{\tiny$\pm$0.4} & 88.2{\tiny$\pm$0.5} & 87.3{\tiny$\pm$0.5} & 86.2{\tiny$\pm$0.4} \\
+quot & 10 & 88.9{\tiny$\pm$0.4} & 87.3{\tiny$\pm$0.4} & 89.3{\tiny$\pm$0.4} & 88.6{\tiny$\pm$0.4} & 89.2{\tiny$\pm$0.4} & 91.0{\tiny$\pm$0.4} & 89.7{\tiny$\pm$0.4} & 91.4{\tiny$\pm$0.4} & 91.4{\tiny$\pm$0.4} & 89.5{\tiny$\pm$0.4} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\\[4pt]
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccc}
+\toprule
+Comparison & Feat. & mean & sd & splits $>0$ & 95\% CI & $P(>0.5)$ / ROPE / $P(<-0.5)$ \\
+\midrule
+DFI-I $-$ NCC (Eucl.) & raw & +0.56 & 0.07 & 10/10 & [+0.19, +1.02] & 0.57 / 0.43 / 0.00 \\
+DFI-G $-$ PT-MAP & raw & +1.92 & 0.18 & 10/10 & [+0.49, +3.62] & 0.97 / 0.03 / 0.00 \\
+DFI-G $-$ LP & raw & +0.97 & 0.08 & 10/10 & [+0.38, +1.56] & 0.94 / 0.06 / 0.00 \\
+DFI-G $-$ TIM-GD & raw & -0.89 & 0.15 & 0/10 & [-1.54, -0.39] & 0.00 / 0.08 / 0.92 \\
+DFI-I $-$ NCC (Eucl.) & quot & +0.33 & 0.04 & 10/10 & [+0.09, +0.61] & 0.11 / 0.89 / 0.00 \\
+DFI-G $-$ PT-MAP & quot & +0.38 & 0.04 & 10/10 & [+0.13, +0.67] & 0.20 / 0.80 / 0.00 \\
+DFI-G $-$ LP & quot & +1.71 & 0.14 & 10/10 & [+0.98, +2.48] & 1.00 / 0.00 / 0.00 \\
+DFI-G $-$ TIM-GD & quot & -0.02 & 0.12 & 3/10 & [-0.23, +0.18] & 0.00 / 1.00 / 0.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
